@@ -3,81 +3,404 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpeckLog Support</title>
-<link rel="alternate" hreflang="zh-Hans" href="support-zh.html">
-<script>try{if(localStorage.getItem('specklog-mode')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<title>SpeckLog: track your skin, one photo a day</title>
+<meta name="description" content="SpeckLog is a private iPhone photo journal for acne: a daily photo, tap-only check-ins and progress you can see.">
+<link rel="alternate" hreflang="zh-Hans" href="tldr-zh.html">
+<script>(function(){var d=document.documentElement,c=d.classList;c.add('js');try{if(localStorage.getItem('specklog-mode')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('specklog-motion')==='off')c.add('motion-paused','calm')}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('calm')}catch(e){}setTimeout(function(){if(!c.contains('tl-ready'))c.remove('js')},3000)})()</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
 <link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="tldr.css?v=2">
 </head>
-<body>
-<main>
-  <h1>SpeckLog</h1>
-  <p class="muted">A private daily photo journal for your skin, for iPhone.</p>
+<body class="landing-page">
+<svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false"><defs>
+<g id="face"><rect class="f-bg" width="100" height="125"/><ellipse fill="#40302A" cx="50" cy="55" rx="34" ry="47"/><ellipse fill="#F2D5BE" cx="50" cy="64" rx="30" ry="45"/><ellipse fill="#575757" cx="38" cy="54" rx="3.4" ry="2"/><ellipse fill="#575757" cx="62" cy="54" rx="3.4" ry="2"/><path d="M40 84q10 7 20 0" fill="none" stroke="#B35959" stroke-width="2" stroke-linecap="round"/></g>
+<g id="sp"><circle r="2.8" fill="#DB6B66" fill-opacity=".45"/><circle r="1.6" fill="#C74047" fill-opacity=".9"/></g>
+<g id="s1"><use href="#sp" x="40" y="70"/></g>
+<g id="s2"><use href="#s1"/><use href="#sp" x="61" y="71"/></g>
+<g id="s3"><use href="#s2"/><use href="#sp" x="52" y="37"/></g>
+<g id="s4"><use href="#s3"/><use href="#sp" x="33" y="80"/></g>
+<g id="s5"><use href="#s4"/><use href="#sp" x="67" y="82"/></g>
+<g id="s6"><use href="#s5"/><use href="#sp" x="47" y="99"/></g>
+<g id="s7"><use href="#s6"/><use href="#sp" x="57" y="43"/></g>
+<g id="s8"><use href="#s7"/><use href="#sp" x="40" y="44"/></g>
+<g id="k-star"><circle r="7.5" fill="#E07F6A" fill-opacity=".3"/><path d="M0-10C1.6-2.2 2.2-1.6 10 0 2.2 1.6 1.6 2.2 0 10-1.6 2.2-2.2 1.6-10 0-2.2-1.6-1.6-2.2 0-10Z" fill="#FFC71A" fill-opacity=".5" stroke="#D15400" stroke-width="1.6" stroke-linejoin="round"/></g>
+<g id="k-flower" fill="#FF6B9E" fill-opacity=".5" stroke="#B8004D" stroke-width="1.3"><circle cx="0" cy="-5" r="4"/><circle cx="4.8" cy="-1.5" r="4"/><circle cx="2.9" cy="4" r="4"/><circle cx="-2.9" cy="4" r="4"/><circle cx="-4.8" cy="-1.5" r="4"/><circle r="2.4" fill="#FFC71A" fill-opacity="1"/></g>
+<g id="k-heart"><path d="M0 8C-9 2-9.5-5.5-4.6-6.6-2.2-7 0-5 0-3.4 0-5 2.2-7 4.6-6.6 9.5-5.5 9 2 0 8Z" fill="#BD8FFF" fill-opacity=".5" stroke="#6B29C2" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g id="k-box"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#61B380" fill-opacity=".25" stroke="#2E6B45" stroke-width="1.8"/></g>
+<g id="k-severe"><path d="M-3.7-9h7.4L9-3.7v7.4L3.7 9h-7.4L-9 3.7v-7.4Z" fill="#E06666" fill-opacity=".55" stroke="#B3202E" stroke-width="2.2" stroke-linejoin="round"/><circle r="4.4" fill="#C74047" fill-opacity=".75"/></g>
+<symbol id="i-flame" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .5c.8 3 4.5 4.2 4.5 8.6a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.4 2.3-4.4-.1 1.9.7 3 1.7 3.2C6.6 5.4 7.6 3 8 .5Z"/></symbol>
+<symbol id="i-journal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zm0 15A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="7" stroke-width="4" stroke-dasharray="3.2 2.3"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="2" stroke-width="2"/></g></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2L9 4h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></g></symbol>
+<symbol id="i-tap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14V5.5a1.5 1.5 0 0 1 3 0V12l4.2.9a2 2 0 0 1 1.6 2.3l-.8 4.3a2 2 0 0 1-2 1.5h-4.6a2 2 0 0 1-1.7-.9L6 16.4a1.4 1.4 0 0 1 2.2-1.7z"/><path d="M6.5 6.5a4.5 4.5 0 0 1 9 0" opacity=".5"/></g></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.9 5.2 2.2 6.6 8 7.5v1c-5.8.9-7.1 2.3-8 7.5h-1c-.9-5.2-2.2-6.6-8-7.5v-1c5.8-.9 7.1-2.3 8-7.5z"/></symbol>
+</defs></svg>
+<main class="landing">
 
-  <p><a class="btn" href="tldr.html">TL;DR: SpeckLog, at a glance</a></p>
-
-  <div class="card contact">
-    <strong>SpeckLog 1.1 is out</strong>
-    <p>Version 1.1 is now released. See <a href="updates.html">what’s new</a> and the
-    <a href="privacy.html">current privacy policy</a>, effective November 26, 2026.</p>
+<section class="hero" data-bg="tint" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">SpeckLog 1.1 for iPhone</p>
+      <button class="motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><span class="mb-i" aria-hidden="true"></span></button>
+      <h1 class="display hero-h"><span class="hl"><span class="w" style="--i:0">Track</span> <span class="w" style="--i:1">your</span></span> <span class="rot live" aria-hidden="true"><span class="on">skin,</span><span>spots,</span><span>routine,</span><span>progress,</span></span><span class="sr">skin,</span> <span class="lt"><span class="w" style="--i:3">one photo</span> <span class="w" style="--i:4">a day.</span></span></h1>
+      <p class="lede rise" style="--i:6">Track acne, see progress and keep your care together.</p>
+      <div class="ctas rise" style="--i:7">
+        <a class="pill" href="support.html#try-specklog">Try the public beta</a>
+        <a class="pill alt" href="#how">See how it works</a>
+      </div>
+      <p class="fine rise" style="--i:8">Free core · No account · Stored on your iPhone</p>
+    </div>
+    <div class="hero-stage">
+      <div class="floats">
+        <a class="float f2 live" href="#compare">🎞️ Time-lapse</a>
+        <a class="float f3 live" href="#care">🩺 Doctor Report</a>
+      </div>
+      <div class="phone hero-phone">
+        <div class="scr">
+          <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+          <div class="wk" aria-hidden="true">
+            <p>November 2026</p>
+            <ol><li><small>Mon</small><b>23</b></li><li><small>Tue</small><b>24</b></li><li><small>Wed</small><b>25</b></li><li><small>Thu</small><b>26</b></li><li><small>Fri</small><b>27</b></li><li><small>Sat</small><b>28</b></li><li class="sel"><small>Sun</small><b>29</b></li></ol>
+          </div>
+          <div class="today">
+            <p class="t-big" aria-hidden="true">Today</p>
+            <button class="streak" type="button"><svg aria-hidden="true"><use href="#i-flame"/></svg>26-day streak</button>
+          </div>
+          <p class="ph-row" aria-hidden="true"><b>Photos</b><span>Hide stickers</span></p>
+          <button class="photo" type="button" aria-label="Sample photo. Tap to add a star sticker.">
+            <svg class="face" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s3"/></svg>
+            <span class="mks" aria-hidden="true"><svg class="mk" viewBox="-12 -12 24 24" style="left:40%;top:56%;--k:0"><use href="#k-star"/></svg><svg class="mk" viewBox="-12 -12 24 24" style="left:61%;top:56.8%;--k:1"><use href="#k-star"/></svg><svg class="mk" viewBox="-12 -12 24 24" style="left:52%;top:29.6%;--k:2"><use href="#k-star"/></svg></span>
+            <span class="dots" aria-hidden="true">•••</span>
+            <span class="pill-n" data-one="%d spot marked" data-many="%d spots marked">✏️ <span>3 spots marked</span></span>
+          </button>
+          <div class="tabs" aria-hidden="true"><span class="on"><svg><use href="#i-journal"/></svg>Journal</span><span><svg><use href="#i-cal"/></svg>Calendar</span><span><svg><use href="#i-gear"/></svg>Settings</span></div>
+        </div>
+      </div>
+      <p class="tap-hint">👆 Try it: tap the photo or the streak.</p>
+    </div>
   </div>
+</section>
 
-  <div class="card contact">
-    <strong>Need help?</strong> Email <a href="mailto:support@specklog.com?subject=SpeckLog%20help&amp;body=Hi%20Levi%2C%0A%0AWhat%20I%20need%20help%20with%3A%0A%0A%0AWhat%20I%20was%20doing%20when%20it%20happened%20%28if%20something%20went%20wrong%29%3A%0A%0A%0AiPhone%20model%3A%0AiOS%20version%3A%0ASpeckLog%20version%20%28Settings%20%E2%86%92%20Help%20%26%20about%20%E2%86%92%20Version%29%3A%0A%0AThanks%21">support@specklog.com</a>.
-    Please include your iPhone model and iOS version.
+<section class="sec" data-bg="warm" id="how">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">Daily check-in</p>
+      <h2 class="display"><b>Tap, don’t type.</b> <span class="lt">A check-in takes seconds.</span></h2>
+      <p class="day-chip" aria-live="polite" data-todo="Today · not logged yet" data-done="Today logged ✓ 27-day streak 🔥">Today · not logged yet</p>
+    </header>
+    <div class="duo">
+      <div class="sheet ci reveal">
+        <p class="ci-peek" aria-hidden="true"><b>Today</b><span class="emo2" data-empty="Tap a chip to fill today’s card">Tap a chip to fill today’s card</span></p>
+        <div class="bar" aria-hidden="true"><span>Cancel</span><b>Daily check-in</b><span></span></div>
+        <div class="q" data-mode="one" data-key="stress" role="group" aria-labelledby="q1">
+          <p class="q-t" id="q1">How stressed were you today?</p><p class="cap">Pick one</p>
+          <div class="chips"><button class="chip" type="button" aria-pressed="false">😌 Calm</button><button class="chip" type="button" aria-pressed="false">🙂 A little</button><button class="chip" type="button" aria-pressed="false">😐 Moderate</button><button class="chip" type="button" aria-pressed="false">😣 High</button><button class="chip" type="button" aria-pressed="false">😫 Very high</button></div>
+        </div>
+        <div class="q" data-mode="one" data-key="sleep" role="group" aria-labelledby="q2">
+          <p class="q-t" id="q2">How much did you sleep last night?</p><p class="cap">Pick one</p>
+          <div class="chips"><button class="chip" type="button" aria-pressed="false">😵 Under 5h</button><button class="chip" type="button" aria-pressed="false">🥱 5–6h</button><button class="chip" type="button" aria-pressed="false">😴 7–8h</button><button class="chip" type="button" aria-pressed="false">🛌 9h+</button></div>
+        </div>
+        <div class="q" data-mode="many" data-key="food" role="group" aria-labelledby="q3">
+          <p class="q-t" id="q3">What did you eat or drink?</p><p class="cap">Tap all that apply</p>
+          <div class="chips"><button class="chip" type="button" aria-pressed="false">🥛 Dairy</button><button class="chip" type="button" aria-pressed="false">🍬 Sweets / sugar</button><button class="chip" type="button" aria-pressed="false">🍟 Fried / greasy</button><button class="chip" type="button" aria-pressed="false">🍫 Chocolate</button><button class="chip" type="button" aria-pressed="false">☕️ Caffeine</button><button class="chip" type="button" aria-pressed="false">🥗 Fruit &amp; veggies</button><button class="chip" type="button" aria-pressed="false">💧 Lots of water</button><button class="chip" type="button" aria-pressed="false" data-none>🚫 None of these</button></div>
+        </div>
+        <button class="save pill" type="button">Save</button>
+      </div>
+      <div class="side reveal" style="--i:1">
+        <div class="sheet daycard">
+          <p class="dc-top"><b>Today</b><span>Nov 29</span></p>
+          <div class="dc-photo"><svg viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s3"/></svg></div>
+          <div class="dc-sum">
+            <p class="dc-h">Daily check-in</p>
+            <p class="emo" aria-hidden="true"></p>
+            <dl>
+              <div data-q="stress"><dt>Stress</dt><dd>—</dd></div>
+              <div data-q="sleep"><dt>Sleep</dt><dd>—</dd></div>
+              <div data-q="food"><dt>Food &amp; drink</dt><dd>—</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="toast" role="status" data-toast="Check-in saved ✓" data-empty="Pick an answer first"></p>
+        <button class="reset link" type="button">Try again</button>
+      </div>
+    </div>
   </div>
+</section>
 
-  <div class="card contact" id="try-specklog">
-    <strong>Join the beta</strong><br>
-    Help test future SpeckLog updates. Install Apple’s free
-    <strong>TestFlight</strong> app, then open this link on your iPhone (iOS 17 or later):<br>
-    <a href="https://testflight.apple.com/join/sTf9mbas">testflight.apple.com/join/sTf9mbas</a><br>
-    <span class="muted">Purchases in the beta are free test purchases. Your journal stays in the app, with optional private iCloud sync.
-    Keep the app installed when switching between TestFlight and the App Store version to keep local data.</span>
+<section class="sec" data-bg="card" id="mark">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">Spot marks</p>
+      <h2 class="display"><b>Mark what you see.</b> <span class="lt">Boxes, pen or stickers.</span></h2>
+    </header>
+    <div class="duo mark-duo">
+      <div class="sheet editor reveal">
+        <div class="bar" aria-hidden="true"><span class="pl">Cancel</span><b>Mark spots</b><span class="pl">Done</span></div>
+        <div class="ed-photo">
+          <button class="canvas" type="button" aria-label="Sample photo. Click or press Enter to place a sticker." aria-describedby="mk-help">
+            <svg class="face" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s6"/></svg>
+            <span class="mks" aria-hidden="true"><svg class="mk" data-k="star" viewBox="-12 -12 24 24" style="left:40%;top:56%;--k:0"><use href="#k-star"/></svg><svg class="mk" data-k="star" viewBox="-12 -12 24 24" style="left:61%;top:56.8%;--k:1"><use href="#k-star"/></svg><svg class="mk" data-k="star" viewBox="-12 -12 24 24" style="left:52%;top:29.6%;--k:2"><use href="#k-star"/></svg></span>
+            <span class="cross" aria-hidden="true"></span>
+          </button>
+          <div class="seg sev" role="group" aria-label="Spot type"><button type="button" aria-pressed="true" data-sev="0">Mild</button><button type="button" aria-pressed="false" data-sev="1">Severe</button></div>
+        </div>
+        <p class="hint" id="mk-help">Tap the photo to place a sticker. <span class="kb">Keys: arrows move, Enter places, Backspace removes.</span></p>
+        <div class="tools" role="group" aria-label="Stickers">
+          <button class="tool" type="button" aria-pressed="true" data-k="star"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-star"/></svg>Star</button>
+          <button class="tool" type="button" aria-pressed="false" data-k="flower"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-flower"/></svg>Flower<i class="plus">Plus</i></button>
+          <button class="tool" type="button" aria-pressed="false" data-k="heart"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-heart"/></svg>Heart<i class="plus">Plus</i></button>
+          <button class="tool" type="button" aria-pressed="false" data-k="box"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-box"/></svg>Box</button>
+        </div>
+        <div class="ed-foot">
+          <p class="count" aria-live="polite" data-one="%d spot marked" data-many="%d spots marked">3 spots marked</p>
+          <button class="mini" type="button" data-act="undo">↶ Undo</button>
+          <button class="mini" type="button" data-act="hide" aria-pressed="false">Hide stickers</button>
+        </div>
+      </div>
+      <div class="side reveal" style="--i:1">
+        <div class="sheet counter">
+          <p class="q-t">How many spots do you see?</p>
+          <p class="cap">Your best guess. Shown in Insights.</p>
+          <div class="ctr" data-c="big"><span>🔴 Large / painful</span><div><button type="button" data-d="-1" aria-label="Fewer: Large / painful">−</button><output>0</output><button type="button" data-d="1" aria-label="More: Large / painful">+</button></div></div>
+          <div class="ctr" data-c="small"><span>🟠 Small / mild</span><div><button type="button" data-d="-1" aria-label="Fewer: Small / mild">−</button><output>3</output><button type="button" data-d="1" aria-label="More: Small / mild">+</button></div></div>
+          <p class="acc" data-tpl="Small / mild is filled in from your %d marks.">Small / mild is filled in from your 3 marks.</p>
+        </div>
+        <p class="note">Severe stickers count as Large / painful. Star and the green Box are free; Flower and Heart come with Plus.</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <h2>Frequently asked questions</h2>
-  <div class="box">
-  <p>See all <a href="faq.html">questions &amp; answers</a>, with search.</p>
-
-  <h3>How do I add today's photo?</h3>
-  <p>Open the <strong>Journal</strong> tab and tap <strong>Take Photo</strong> or <strong>Library</strong>.
-  You can add several photos per day with <strong>Add another photo</strong>.</p>
-
-  <h3>How do I mark spots?</h3>
-  <p>After adding a photo, the marking screen opens. Use <strong>Box</strong> to drag a box (or tap to drop one),
-  <strong>Pen</strong> to color over an area, and <strong>Erase</strong> to remove a mark. Pinch to zoom.
-  Tap “N spots marked” on a photo to edit its marks later. Pinch a photo on the day page to zoom in.</p>
-
-  <h3>How do I change a check-in?</h3>
-  <p>On the day page, tap <strong>Edit</strong> next to Check-in.</p>
-
-  <h3>I don't get the daily reminder.</h3>
-  <p>Make sure it's on in the app under <strong>Settings → Reminders</strong> (one or two a day), and that notifications are allowed
-  for SpeckLog in the iPhone <strong>Settings → Notifications</strong>. Focus modes can also silence it.</p>
-
-  <h3>Where is my data stored?</h3>
-  <p>By default, your data stays on your iPhone. If you turn on iCloud Sync, a copy is kept in your private iCloud. SpeckLog has no account of its own. See the <a href="privacy.html">privacy policy</a>.</p>
-
-  <h3>How do I delete everything?</h3>
-  <p>In the app, go to <strong>Settings → Delete All Data</strong>. Deleting the app removes its local data; it does not by itself delete the private iCloud copy. With sync on, Delete All Data also deletes synced records.</p>
-
-  <h3>Will my data move to a new iPhone?</h3>
-  <p>Yes, if you restore the new iPhone from an iCloud or computer backup of the old one.</p>
-
-  <h3>I bought SpeckLog Plus. How do I get it on a new iPhone?</h3>
-  <p>Sign in with the same Apple Account. Plus usually comes back by itself; if not, open <strong>Settings → SpeckLog Plus</strong>
-  (or the tip jar at the top right of Settings) and tap <strong>Restore Purchases</strong>. It's free: you never pay twice.</p>
+<section class="stage" data-bg="bg" id="tour">
+  <div class="stage-in">
+    <div class="wrap">
+      <ol class="rail" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      <div class="steps">
+        <article class="step is-on" data-step="0">
+          <div class="cap">
+            <p class="kicker">Journal</p>
+            <h2 class="display"><b>Your week,</b> <span class="lt">at a glance.</span></h2>
+            <p class="lede">Days logged, spot trends and your best day, in one card.</p>
+          </div>
+          <div class="phone"><div class="scr">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-big">Journal</p>
+            <div class="app-card wkc">
+              <p class="wkc-h"><b>🗓️ Your week</b><span>Nov 23 – Nov 29</span></p>
+              <p>7 of 7 days logged: a perfect week! 🎉</p>
+              <i class="bar-g"><i></i></i>
+              <p class="dn">Large / painful: 0.4 a day ↓ 1.0 vs last week</p>
+              <p class="up">Small / mild: 1.6 a day ↑ 0.1 vs last week</p>
+              <p>★ Best day: Saturday, 1 spot</p>
+              <div class="thumbs"><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s5"/></svg><figcaption>Nov 22</figcaption></figure><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s3"/></svg><figcaption>Nov 29</figcaption></figure></div>
+              <span class="app-btn">Compare up close</span>
+            </div>
+          </div><div class="tabs" aria-hidden="true"><span class="on"><svg><use href="#i-journal"/></svg>Journal</span><span><svg><use href="#i-cal"/></svg>Calendar</span><span><svg><use href="#i-gear"/></svg>Settings</span></div></div>
+        </article>
+        <article class="step is-on" data-step="1">
+          <div class="cap">
+            <p class="kicker">Calendar</p>
+            <h2 class="display"><b>Your calendar</b> <span class="lt">paints itself.</span></h2>
+            <p class="lede">Every logged day gets a colour. Tap a day to see it.</p>
+          </div>
+          <div class="phone"><div class="scr">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-big">November 2026</p>
+            <div class="app-card cal">
+              <p class="cal-w" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></p>
+              <div class="cal-g" role="group" aria-label="November 2026"><button type="button" class="l3" data-n="6" data-e="😣 🥱 🍬" aria-pressed="false" style="--i:1">1</button><button type="button" class="l3" data-n="6" data-e="🙂 😴 🥗" aria-pressed="false" style="--i:2">2</button><button type="button" class="l0" data-n="0" data-e="" style="--i:3">3</button><button type="button" class="l3" data-n="5" data-e="😐 😵 ☕️" aria-pressed="false" style="--i:4">4</button><button type="button" class="l3" data-n="6" data-e="😌 🥱 🍫" aria-pressed="false" style="--i:5">5</button><button type="button" class="l2" data-n="4" data-e="😣 😴 🥛" aria-pressed="false" style="--i:6">6</button><button type="button" class="l3" data-n="5" data-e="🙂 🛌 🍬" aria-pressed="false" style="--i:7">7</button><button type="button" class="l3" data-n="6" data-e="😫 😵 🥗" aria-pressed="false" style="--i:8">8</button><button type="button" class="l2" data-n="4" data-e="😐 🥱 💧" aria-pressed="false" style="--i:9">9</button><button type="button" class="l2" data-n="4" data-e="😌 😴 ☕️" aria-pressed="false" style="--i:10">10</button><button type="button" class="l3" data-n="5" data-e="😣 🛌 🍫" aria-pressed="false" style="--i:11">11</button><button type="button" class="l2" data-n="3" data-e="🙂 😵 🥛" aria-pressed="false" style="--i:12">12</button><button type="button" class="l2" data-n="4" data-e="😫 🥱 🍬" aria-pressed="false" style="--i:13">13</button><button type="button" class="l3" data-n="5" data-e="😐 😴 🥗" aria-pressed="false" style="--i:14">14</button><button type="button" class="l1" data-n="2" data-e="😌 🛌 💧" aria-pressed="false" style="--i:15">15</button><button type="button" class="l2" data-n="3" data-e="😣 😵 ☕️" aria-pressed="false" style="--i:16">16</button><button type="button" class="l2" data-n="4" data-e="🙂 🥱 🍫" aria-pressed="false" style="--i:17">17</button><button type="button" class="l1" data-n="2" data-e="😫 😴 🥛" aria-pressed="false" style="--i:18">18</button><button type="button" class="l2" data-n="3" data-e="😐 🛌 🍬" aria-pressed="false" style="--i:19">19</button><button type="button" class="l2" data-n="4" data-e="😌 😵 🥗" aria-pressed="false" style="--i:20">20</button><button type="button" class="l1" data-n="2" data-e="😣 🥱 💧" aria-pressed="false" style="--i:21">21</button><button type="button" class="l1" data-n="2" data-e="🙂 😴 ☕️" aria-pressed="false" style="--i:22">22</button><button type="button" class="l2" data-n="3" data-e="😫 🛌 🍫" aria-pressed="false" style="--i:23">23</button><button type="button" class="l1" data-n="1" data-e="😐 😵 🥛" aria-pressed="false" style="--i:24">24</button><button type="button" class="l1" data-n="2" data-e="😌 🥱 🍬" aria-pressed="false" style="--i:25">25</button><button type="button" class="l2" data-n="3" data-e="😣 😴 🥗" aria-pressed="false" style="--i:26">26</button><button type="button" class="l1" data-n="1" data-e="🙂 🛌 💧" aria-pressed="false" style="--i:27">27</button><button type="button" class="l1" data-n="1" data-e="😫 😵 ☕️" aria-pressed="false" style="--i:28">28</button><button type="button" class="l2" data-n="3" data-e="😐 🥱 🍫" aria-pressed="true" style="--i:29">29</button><button type="button" class="fut" disabled>30</button></div>
+            </div>
+            <div class="app-card cal-day" aria-live="polite" data-date="Nov %d" data-one="%d spot" data-many="%d spots" data-none="Not logged">
+              <svg viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s3"/></svg>
+              <p><b>Nov 29</b><span class="cd-n">3 spots</span><span class="cd-e">😐 🥱 🍫</span></p>
+            </div>
+            <div class="app-card mo"><p class="pn-h">November so far</p><p class="mo-r"><span><b>28</b>days logged</span><span><b>↓ 50%</b>spots since Nov 1</span></p></div>
+          </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>Journal</span><span class="on"><svg><use href="#i-cal"/></svg>Calendar</span><span><svg><use href="#i-gear"/></svg>Settings</span></div></div>
+        </article>
+        <article class="step is-on" data-step="2">
+          <div class="cap">
+            <p class="kicker">Insights</p>
+            <h2 class="display"><b>Insights</b> <span class="lt">that follow your spots.</span></h2>
+            <p class="lede">Daily status, spot trends and totals, drawn from your own check-ins.</p>
+          </div>
+          <div class="phone"><div class="scr ins" data-show="trend">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-big">Insights</p>
+            <div class="seg app-seg" role="group" aria-label="Insights view"><button type="button" aria-pressed="false" data-view="status">Daily status</button><button type="button" aria-pressed="true" data-view="trend">Spot trends</button><button type="button" aria-pressed="false" data-view="total">Totals</button></div>
+            <div class="app-card pn" data-pn="trend">
+              <p class="pn-h">Last 14 days</p>
+              <svg class="chart" viewBox="-4 0 158 58" aria-hidden="true"><path class="grid" d="M0 6h150M0 29h150M0 52h150"/><polyline class="c-s" pathLength="1" points="0,6 12,14 23,6 35,14 46,14 58,21 69,14 81,21 92,29 104,21 115,29 127,29 138,29 150,29"/><polyline class="c-b" pathLength="1" points="0,37 12,37 23,29 35,37 46,37 58,44 69,37 81,44 92,44 104,44 115,52 127,44 138,52 150,44"/></svg>
+              <p class="lg"><span class="k-b">Large / painful</span><span class="k-s">Small / mild</span></p>
+            </div>
+            <div class="app-card pn" data-pn="status">
+              <p class="pn-h">Last 4 weeks</p>
+              <div class="st-g" aria-hidden="true"><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i></div>
+              <p class="lg"><span class="k-1">Clear</span><span class="k-2">Some</span><span class="k-3">More</span></p>
+            </div>
+            <div class="app-card pn" data-pn="total">
+              <p class="pn-h">Spots marked, last 14 days</p>
+              <p class="tot"><span>Large / painful</span><b>19</b></p><i class="tb b"><i style="--w:28%"></i></i>
+              <p class="tot"><span>Small / mild</span><b>59</b></p><i class="tb s"><i style="--w:86%"></i></i>
+            </div>
+            <div class="app-card mo"><p class="pn-h">This month</p><p class="mo-r"><span><b>28</b>check-in days</span><span><b>3.5</b>spots a day</span></p></div>
+            <div class="app-card">
+              <p class="pn-h">💡 Patterns</p>
+              <p>Fewer spots on days after 7–8h of sleep.</p>
+            </div>
+          </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>Journal</span><span class="on"><svg><use href="#i-cal"/></svg>Calendar</span><span><svg><use href="#i-gear"/></svg>Settings</span></div></div>
+        </article>
+        <article class="step is-on" data-step="3">
+          <div class="cap">
+            <p class="kicker">Compare Days · Plus</p>
+            <h2 class="display"><b>See what changed.</b></h2>
+            <p class="lede">Lay two days over each other, or put them side by side.</p>
+          </div>
+          <div class="phone"><div class="scr cmp" data-mode="overlay">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-mid">Compare Days</p>
+            <p class="row"><b>Reference</b><span>May 24, 2026</span></p>
+            <p class="row"><b>To be positioned</b><span>Nov 19, 2026</span></p>
+            <div class="seg app-seg" role="group" aria-label="Compare view"><button type="button" aria-pressed="true" data-cmp="overlay">Overlay</button><button type="button" aria-pressed="false" data-cmp="side">Side by side</button></div>
+            <div class="cmp-v" aria-hidden="true"><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s7"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s2"/></svg></div>
+          </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>Journal</span><span class="on"><svg><use href="#i-cal"/></svg>Calendar</span><span><svg><use href="#i-gear"/></svg>Settings</span></div></div>
+        </article>
+      </div>
+    </div>
   </div>
+</section>
 
-  <h2>Important</h2>
-  <div class="box">
-  <p>SpeckLog is a personal journal. It is not a medical device and does not diagnose or treat conditions, or give personalized medical advice. For medical concerns, talk to a doctor or dermatologist.</p>
+<section class="sec" data-bg="warm" id="compare">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">Before and after</p>
+      <h2 class="display"><b>Drag to compare.</b> <span class="lt">Before and after, same framing.</span></h2>
+    </header>
+    <div class="duo">
+      <div class="ba reveal" style="--x:50%">
+        <svg class="ba-r" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s2"/></svg>
+        <svg class="ba-l" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s8"/></svg>
+        <span class="ba-h" aria-hidden="true"></span>
+        <span class="tag l" aria-hidden="true">May 24, 2026</span><span class="tag r" aria-hidden="true">Nov 19, 2026</span>
+        <input type="range" min="0" max="100" value="50" data-vt="%d% of May 24 shown" aria-valuetext="50% of May 24 shown" aria-label="Compare position">
+      </div>
+      <div class="side reveal tl" style="--i:1">
+        <div class="sheet">
+          <p class="q-t">🎞️ Time-lapse</p>
+          <div class="tl-v" aria-hidden="true"><svg class="on" viewBox="0 0 100 125"><use href="#face"/><use href="#s8"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s7"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s6"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s4"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s3"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s2"/></svg></div>
+          <div class="tl-s" role="group" aria-label="Time-lapse frames"><button type="button" aria-pressed="true">Jun 1</button><button type="button" aria-pressed="false">Jul 1</button><button type="button" aria-pressed="false">Aug 1</button><button type="button" aria-pressed="false">Sep 1</button><button type="button" aria-pressed="false">Oct 1</button><button type="button" aria-pressed="false">Nov 1</button></div>
+          <button class="pill tl-play" type="button">▶ Play</button>
+        </div>
+        <p class="note">Time-lapse unlocks after 14 photo days.</p>
+      </div>
+    </div>
   </div>
+</section>
+
+<section class="sec grow" data-bg="bg" id="grow">
+  <div class="wrap">
+    <p class="kicker reveal">Calm start</p>
+    <p class="lit-s"><span class="lw">Start</span> <span class="lw">with a</span> <span class="lw nw">photo <span class="ic"><svg aria-hidden="true"><use href="#i-cam"/></svg></span>,</span> <span class="lw">tap a</span> <span class="lw nw">check-in <span class="ic"><svg aria-hidden="true"><use href="#i-tap"/></svg></span>,</span> <span class="lw">and</span> <span class="lw">SpeckLog adds</span> <span class="lw u">Compare Days</span> <span class="lw">at 2 photo days,</span> <span class="lw u">Insights and Patterns</span> <span class="lw">at 7 check-in days,</span> <span class="lw u">time-lapse and experiments</span> <span class="lw nw">at 14. <span class="ic"><svg aria-hidden="true"><use href="#i-spark"/></svg></span></span></p>
+    <ol class="unl">
+      <li data-at=".55"><b>2</b><span>photo days</span><em>Compare Days</em></li>
+      <li data-at=".75"><b>7</b><span>check-in days</span><em>Insights · Patterns</em></li>
+      <li data-at=".95"><b>14</b><span>days</span><em>Time-lapse · Experiments</em></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" data-bg="card" id="care">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">Care, together</p>
+      <h2 class="display"><b>Keep care together.</b> <span class="lt">Routines, treatments and visit files in one place.</span></h2>
+    </header>
+    <div class="chaps">
+      <article class="chap" style="--n:0">
+        <div class="chap-t"><p class="no">01 · Routines</p><h3>Follow your routine, step by step.</h3><p>Morning and evening routines with a timer for each step. Run them on your Apple Watch too.</p></div>
+        <div class="app-card rt live">
+          <p class="rt-h"><b>☀️ Morning</b><span class="wt">⌚ Runs on Apple Watch</span></p>
+          <ol class="rt-p" aria-hidden="true"><li class="d"></li><li class="c"></li><li></li></ol>
+          <p class="rt-step">Serum</p>
+          <p class="rt-tm" data-tpl="Step 2 of 3 · %s left">Step 2 of 3 · 1:30 left</p>
+          <p class="rt-n">Next: Moisturizer</p>
+        </div>
+      </article>
+      <article class="chap" style="--n:1">
+        <div class="chap-t"><p class="no">02 · Treatments &amp; visit files</p><h3>Treatments and files, side by side with your photos.</h3><p>Note what you started and when, and keep visit notes, prescription photos and insurance details next to it.</p></div>
+        <div class="app-card tr">
+          <p class="tr-r"><b>💊 Prescription cream</b><span>Since Sep 2, 2026 · evenings</span></p>
+          <p class="tr-r"><b>🧾 Visit notes</b><span>PDF</span></p>
+          <p class="tr-r"><b>🖼️ Prescription label</b><span>Photo</span></p>
+          <p class="tr-r"><b>🪪 Insurance details</b><span>Kept private</span></p>
+        </div>
+      </article>
+      <article class="chap" style="--n:2">
+        <div class="chap-t"><p class="no">03 · Doctor Report <i class="plus">Plus</i></p><h3>Bring a clear report to your visit.</h3><p>A PDF of your spot counts, treatments, habits and key photos, made on your iPhone. Share, print or AirDrop it.</p></div>
+        <div class="paper">
+          <p class="pp-h"><b>Doctor visit report</b><span>Sep 1 – Nov 29, 2026</span></p>
+          <svg class="pp-c" viewBox="0 0 120 42" aria-hidden="true"><path class="pp-ax" d="M0 40.5h120M0 20.5h120"/><rect x="1" y="6" width="7" height="34" rx="1.5"/><rect x="11" y="9" width="7" height="31" rx="1.5"/><rect x="21" y="8" width="7" height="32" rx="1.5"/><rect x="31" y="13" width="7" height="27" rx="1.5"/><rect x="41" y="15" width="7" height="25" rx="1.5"/><rect x="51" y="14" width="7" height="26" rx="1.5"/><rect x="61" y="19" width="7" height="21" rx="1.5"/><rect x="71" y="22" width="7" height="18" rx="1.5"/><rect x="81" y="23" width="7" height="17" rx="1.5"/><rect x="91" y="27" width="7" height="13" rx="1.5"/><rect x="101" y="29" width="7" height="11" rx="1.5"/><rect x="111" y="31" width="7" height="9" rx="1.5"/></svg>
+          <p class="pp-l">Spots per week</p>
+          <div class="thumbs"><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s7"/></svg><figcaption>Sep 1</figcaption></figure><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s3"/></svg><figcaption>Nov 29</figcaption></figure></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-bg="warm" id="privacy">
+  <div class="mq live" role="group" aria-label="Facts"><div class="mq-t"><ul><li>No account</li><li>No ads</li><li>No analytics</li><li>Works offline</li><li>English + 中文</li><li>One-time Plus</li><li>iOS 17+</li></ul><ul aria-hidden="true"><li>No account</li><li>No ads</li><li>No analytics</li><li>Works offline</li><li>English + 中文</li><li>One-time Plus</li><li>iOS 17+</li></ul></div></div>
+  <div class="wrap duo pv-duo">
+    <header class="sec-head reveal">
+      <p class="kicker">Privacy</p>
+      <h2 class="display"><b>Your journal stays yours.</b> <span class="lt">No account, no tracking.</span></h2>
+      <div class="ctas"><a class="pill" href="support.html#try-specklog">Try the public beta</a><a class="pill alt" href="privacy.html">Read the privacy policy</a></div>
+    </header>
+    <ul class="sheet pv reveal" style="--i:1">
+      <li style="--i:0"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>Photos and journal</b><span>On this iPhone</span></li>
+      <li style="--i:1"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>iCloud sync</b><span>Optional, your private iCloud</span></li>
+      <li style="--i:2"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>SpeckLog account</b><span>None</span></li>
+      <li style="--i:3"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>Ads and tracking</b><span>None</span></li>
+      <li style="--i:4"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>Analytics</b><span>None</span></li>
+      <li style="--i:5"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>Developer access</b><span>Can’t read your journal</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-bg="bg" id="plans">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">Price</p>
+      <h2 class="display"><b>Free core.</b> <span class="lt">One-time extras.</span></h2>
+    </header>
+    <div class="duo plans">
+      <div class="sheet plan reveal">
+        <p class="plan-n">Free</p>
+        <p class="cap">Everything you need to track, free for good.</p>
+        <ul><li>Daily photos and spot marks</li><li>Tap-only check-ins and spot counts</li><li>Journal, streak and Your week</li><li>Calendar, Insights and Patterns</li><li>Experiments</li><li>Skincare routines, also on Apple Watch</li><li>Time-lapse</li><li>Backups and optional iCloud sync</li></ul>
+      </div>
+      <div class="sheet plan plus-p reveal" style="--i:1">
+        <p class="plan-n">✨ SpeckLog Plus</p>
+        <p class="cap">A one-time purchase, no subscription.</p>
+        <ul><li>Compare Days, side by side or overlaid</li><li>Doctor visit report (PDF)</li><li>Home Screen and Lock Screen widgets</li><li>More colours, outlines, stickers and backgrounds</li><li>Time-lapses and exports without the SpeckLog mark</li><li>Every new Plus feature added later</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" data-bg="tint" id="start">
+  <div class="wrap">
+    <h2 class="display reveal"><b>Start today.</b> <span class="lt">One photo is enough.</span></h2>
+    <div class="ctas reveal" style="--i:1"><a class="pill" href="support.html#try-specklog">Try the public beta</a><a class="pill alt" href="#top">Back to top</a></div>
+    <p class="muted disc">SpeckLog supports personal recordkeeping. For medical advice, talk to a clinician.</p>
+    <p class="links"><a href="support.html#try-specklog">Try the public beta</a> · <a href="faq.html">Questions &amp; answers</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="mailto:support@specklog.com">support@specklog.com</a></p>
+  </div>
+</section>
 
 </main>
-<script src="site.js?v=12"></script>
+<script src="site.js?v=13"></script>
+<script src="tldr.js?v=2" defer></script>
 </body>
 </html>

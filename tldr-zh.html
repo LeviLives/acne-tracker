@@ -3,48 +3,404 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpeckLog 速览 · TL;DR</title>
-<link rel="alternate" hreflang="en" href="tldr.html">
-<script>try{if(localStorage.getItem('specklog-mode')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<title>SpeckLog：每天一张照片，记录你的皮肤</title>
+<meta name="description" content="SpeckLog 是一款私密的 iPhone 痘痘照片日记：每天一张照片，点几下完成记录，变化看得见。">
+<link rel="alternate" hreflang="en" href="index.html">
+<script>(function(){var d=document.documentElement,c=d.classList;c.add('js');try{if(localStorage.getItem('specklog-mode')==='dark')d.setAttribute('data-theme','dark');if(localStorage.getItem('specklog-motion')==='off')c.add('motion-paused','calm')}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('calm')}catch(e){}setTimeout(function(){if(!c.contains('tl-ready'))c.remove('js')},3000)})()</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
 <link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="tldr.css?v=2">
 </head>
-<body>
-<main class="glance">
-  <p class="muted">TL;DR · SpeckLog iPhone 版 1.1</p>
-  <h1>SpeckLog 速览</h1>
-  <p>记录痘痘变化，回看进展，整理日常护理。</p>
+<body class="landing-page">
+<svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false"><defs>
+<g id="face"><rect class="f-bg" width="100" height="125"/><ellipse fill="#40302A" cx="50" cy="55" rx="34" ry="47"/><ellipse fill="#F2D5BE" cx="50" cy="64" rx="30" ry="45"/><ellipse fill="#575757" cx="38" cy="54" rx="3.4" ry="2"/><ellipse fill="#575757" cx="62" cy="54" rx="3.4" ry="2"/><path d="M40 84q10 7 20 0" fill="none" stroke="#B35959" stroke-width="2" stroke-linecap="round"/></g>
+<g id="sp"><circle r="2.8" fill="#DB6B66" fill-opacity=".45"/><circle r="1.6" fill="#C74047" fill-opacity=".9"/></g>
+<g id="s1"><use href="#sp" x="40" y="70"/></g>
+<g id="s2"><use href="#s1"/><use href="#sp" x="61" y="71"/></g>
+<g id="s3"><use href="#s2"/><use href="#sp" x="52" y="37"/></g>
+<g id="s4"><use href="#s3"/><use href="#sp" x="33" y="80"/></g>
+<g id="s5"><use href="#s4"/><use href="#sp" x="67" y="82"/></g>
+<g id="s6"><use href="#s5"/><use href="#sp" x="47" y="99"/></g>
+<g id="s7"><use href="#s6"/><use href="#sp" x="57" y="43"/></g>
+<g id="s8"><use href="#s7"/><use href="#sp" x="40" y="44"/></g>
+<g id="k-star"><circle r="7.5" fill="#E07F6A" fill-opacity=".3"/><path d="M0-10C1.6-2.2 2.2-1.6 10 0 2.2 1.6 1.6 2.2 0 10-1.6 2.2-2.2 1.6-10 0-2.2-1.6-1.6-2.2 0-10Z" fill="#FFC71A" fill-opacity=".5" stroke="#D15400" stroke-width="1.6" stroke-linejoin="round"/></g>
+<g id="k-flower" fill="#FF6B9E" fill-opacity=".5" stroke="#B8004D" stroke-width="1.3"><circle cx="0" cy="-5" r="4"/><circle cx="4.8" cy="-1.5" r="4"/><circle cx="2.9" cy="4" r="4"/><circle cx="-2.9" cy="4" r="4"/><circle cx="-4.8" cy="-1.5" r="4"/><circle r="2.4" fill="#FFC71A" fill-opacity="1"/></g>
+<g id="k-heart"><path d="M0 8C-9 2-9.5-5.5-4.6-6.6-2.2-7 0-5 0-3.4 0-5 2.2-7 4.6-6.6 9.5-5.5 9 2 0 8Z" fill="#BD8FFF" fill-opacity=".5" stroke="#6B29C2" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g id="k-box"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#61B380" fill-opacity=".25" stroke="#2E6B45" stroke-width="1.8"/></g>
+<g id="k-severe"><path d="M-3.7-9h7.4L9-3.7v7.4L3.7 9h-7.4L-9 3.7v-7.4Z" fill="#E06666" fill-opacity=".55" stroke="#B3202E" stroke-width="2.2" stroke-linejoin="round"/><circle r="4.4" fill="#C74047" fill-opacity=".75"/></g>
+<symbol id="i-flame" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .5c.8 3 4.5 4.2 4.5 8.6a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.4 2.3-4.4-.1 1.9.7 3 1.7 3.2C6.6 5.4 7.6 3 8 .5Z"/></symbol>
+<symbol id="i-journal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zm0 15A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="7" stroke-width="4" stroke-dasharray="3.2 2.3"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="2" stroke-width="2"/></g></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2L9 4h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></g></symbol>
+<symbol id="i-tap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14V5.5a1.5 1.5 0 0 1 3 0V12l4.2.9a2 2 0 0 1 1.6 2.3l-.8 4.3a2 2 0 0 1-2 1.5h-4.6a2 2 0 0 1-1.7-.9L6 16.4a1.4 1.4 0 0 1 2.2-1.7z"/><path d="M6.5 6.5a4.5 4.5 0 0 1 9 0" opacity=".5"/></g></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.9 5.2 2.2 6.6 8 7.5v1c-5.8.9-7.1 2.3-8 7.5h-1c-.9-5.2-2.2-6.6-8-7.5v-1c5.8-.9 7.1-2.3 8-7.5z"/></symbol>
+</defs></svg>
+<main class="landing">
 
-  <div class="box">
-    <h2>今天，轻松记一点</h2>
-    <p>拍张照片，标记痘痘，点几下完成每日记录。不必写长日记，也能留下睡眠、压力和生活习惯。</p>
+<section class="hero" data-bg="tint" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">SpeckLog iPhone 版 1.1</p>
+      <button class="motion-btn" type="button" aria-pressed="false" aria-label="暂停动效" title="暂停动效"><span class="mb-i" aria-hidden="true"></span></button>
+      <h1 class="display hero-h"><span class="hl"><span class="w" style="--i:0">记录</span><span class="w" style="--i:1">你的</span></span> <span class="rot live" aria-hidden="true"><span class="on">皮肤，</span><span>痘痘，</span><span>护肤流程，</span><span>变化，</span></span><span class="sr">皮肤，</span> <span class="lt"><span class="nw"><span class="w" style="--i:3">每天一张</span><span class="w" style="--i:4">照片。</span></span></span></h1>
+      <p class="lede rise" style="--i:6">记录痘痘变化，回看进展，整理日常护理。</p>
+      <div class="ctas rise" style="--i:7">
+        <a class="pill" href="support-zh.html#try-specklog">试用公开测试版</a>
+        <a class="pill alt" href="#how">看看怎么用</a>
+      </div>
+      <p class="fine rise" style="--i:8">核心功能免费 · 无需账户 · 保存在你的 iPhone 上</p>
+    </div>
+    <div class="hero-stage">
+      <div class="floats">
+        <a class="float f2 live" href="#compare">🎞️ 延时视频</a>
+        <a class="float f3 live" href="#care">🩺 就诊报告</a>
+      </div>
+      <div class="phone hero-phone">
+        <div class="scr">
+          <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+          <div class="wk" aria-hidden="true">
+            <p>2026年11月</p>
+            <ol><li><small>周一</small><b>23</b></li><li><small>周二</small><b>24</b></li><li><small>周三</small><b>25</b></li><li><small>周四</small><b>26</b></li><li><small>周五</small><b>27</b></li><li><small>周六</small><b>28</b></li><li class="sel"><small>周日</small><b>29</b></li></ol>
+          </div>
+          <div class="today">
+            <p class="t-big" aria-hidden="true">今天</p>
+            <button class="streak" type="button"><svg aria-hidden="true"><use href="#i-flame"/></svg>连续记录 26 天</button>
+          </div>
+          <p class="ph-row" aria-hidden="true"><b>照片</b><span>隐藏贴纸</span></p>
+          <button class="photo" type="button" aria-label="示例照片。点按可添加星形贴纸。">
+            <svg class="face" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s3"/></svg>
+            <span class="mks" aria-hidden="true"><svg class="mk" viewBox="-12 -12 24 24" style="left:40%;top:56%;--k:0"><use href="#k-star"/></svg><svg class="mk" viewBox="-12 -12 24 24" style="left:61%;top:56.8%;--k:1"><use href="#k-star"/></svg><svg class="mk" viewBox="-12 -12 24 24" style="left:52%;top:29.6%;--k:2"><use href="#k-star"/></svg></span>
+            <span class="dots" aria-hidden="true">•••</span>
+            <span class="pill-n" data-one="已标记 %d 颗痘痘" data-many="已标记 %d 颗痘痘">✏️ <span>已标记 3 颗痘痘</span></span>
+          </button>
+          <div class="tabs" aria-hidden="true"><span class="on"><svg><use href="#i-journal"/></svg>日记</span><span><svg><use href="#i-cal"/></svg>日历</span><span><svg><use href="#i-gear"/></svg>设置</span></div>
+        </div>
+      </div>
+      <p class="tap-hint">👆 试试看：点一下照片或连续记录。</p>
+    </div>
   </div>
-  <div class="box">
-    <h2>变化，看得见</h2>
-    <p>近看同一处痘痘的变化，或把照片连成延时视频。回头看，有照片可比，不只靠记忆。</p>
-  </div>
-  <div class="box">
-    <h2>从简单开始，慢慢丰富</h2>
-    <p>新日记从简洁界面起步。随着记录积累，有用的工具逐步出现。也可以开启提醒，帮你记得回来。</p>
-  </div>
-  <div class="box">
-    <h2>护理资料，放在一起</h2>
-    <p>把护肤流程、治疗和就诊文件整理在一处。在 Apple Watch 上跟着流程做护理；用 Plus 生成报告，带给医生参考。</p>
-  </div>
-  <div class="box">
-    <h2>你的日记，由你掌握</h2>
-    <p>默认保存在 iPhone 上，也可选择私有 iCloud 同步。无需 SpeckLog 账户，没有广告或跟踪；开发者无法读取你的日记。</p>
-  </div>
-  <div class="box">
-    <h2>核心免费，扩展一次购买</h2>
-    <p>照片、每日记录、洞察和规律保持免费。可选的 Plus 提供日期对比、小组件、就诊报告及更多外观，无需订阅。</p>
-  </div>
+</section>
 
-  <p class="muted">SpeckLog 帮你整理个人记录。医疗问题请咨询医生。</p>
-  <p><a href="support-zh.html#try-specklog">试用公开测试版</a> · <a href="faq-zh.html">常见问题</a> · <a href="privacy-zh.html">隐私政策</a></p>
+<section class="sec" data-bg="warm" id="how">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">每日记录</p>
+      <h2 class="display"><b><span class="nw">点一点，</span><span class="nw">不用打字。</span></b> <span class="lt"><span class="nw">几秒钟</span><span class="nw">就能记完。</span></span></h2>
+      <p class="day-chip" aria-live="polite" data-todo="今天 · 还没记录" data-done="今天已记录 ✓ 连续记录 27 天 🔥">今天 · 还没记录</p>
+    </header>
+    <div class="duo">
+      <div class="sheet ci reveal">
+        <p class="ci-peek" aria-hidden="true"><b>今天</b><span class="emo2" data-empty="点一个选项，填好今天的卡片">点一个选项，填好今天的卡片</span></p>
+        <div class="bar" aria-hidden="true"><span>取消</span><b>每日记录</b><span></span></div>
+        <div class="q" data-mode="one" data-key="stress" role="group" aria-labelledby="q1">
+          <p class="q-t" id="q1">今天压力有多大？</p><p class="cap">选择一项</p>
+          <div class="chips"><button class="chip" type="button" aria-pressed="false">😌 平静</button><button class="chip" type="button" aria-pressed="false">🙂 有一点</button><button class="chip" type="button" aria-pressed="false">😐 中等</button><button class="chip" type="button" aria-pressed="false">😣 较高</button><button class="chip" type="button" aria-pressed="false">😫 很高</button></div>
+        </div>
+        <div class="q" data-mode="one" data-key="sleep" role="group" aria-labelledby="q2">
+          <p class="q-t" id="q2">昨晚睡了多久？</p><p class="cap">选择一项</p>
+          <div class="chips"><button class="chip" type="button" aria-pressed="false">😵 少于 5 小时</button><button class="chip" type="button" aria-pressed="false">🥱 5–6 小时</button><button class="chip" type="button" aria-pressed="false">😴 7–8 小时</button><button class="chip" type="button" aria-pressed="false">🛌 9 小时以上</button></div>
+        </div>
+        <div class="q" data-mode="many" data-key="food" role="group" aria-labelledby="q3">
+          <p class="q-t" id="q3">今天吃了什么、喝了什么？</p><p class="cap">可多选</p>
+          <div class="chips"><button class="chip" type="button" aria-pressed="false">🥛 乳制品</button><button class="chip" type="button" aria-pressed="false">🍬 甜食／糖</button><button class="chip" type="button" aria-pressed="false">🍟 油炸／油腻食物</button><button class="chip" type="button" aria-pressed="false">🍫 巧克力</button><button class="chip" type="button" aria-pressed="false">☕️ 咖啡因</button><button class="chip" type="button" aria-pressed="false">🥗 水果和蔬菜</button><button class="chip" type="button" aria-pressed="false">💧 喝了很多水</button><button class="chip" type="button" aria-pressed="false" data-none>🚫 以上都没有</button></div>
+        </div>
+        <button class="save pill" type="button">保存</button>
+      </div>
+      <div class="side reveal" style="--i:1">
+        <div class="sheet daycard">
+          <p class="dc-top"><b>今天</b><span>11月29日</span></p>
+          <div class="dc-photo"><svg viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s3"/></svg></div>
+          <div class="dc-sum">
+            <p class="dc-h">每日记录</p>
+            <p class="emo" aria-hidden="true"></p>
+            <dl>
+              <div data-q="stress"><dt>压力</dt><dd>—</dd></div>
+              <div data-q="sleep"><dt>睡眠</dt><dd>—</dd></div>
+              <div data-q="food"><dt>饮食</dt><dd>—</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="toast" role="status" data-toast="每日记录已保存 ✓" data-empty="先选一个答案"></p>
+        <button class="reset link" type="button">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-bg="card" id="mark">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">标记痘痘</p>
+      <h2 class="display"><b><span class="nw">看到什么，</span><span class="nw">就标什么。</span></b> <span class="lt"><span class="nw">方框、画笔</span><span class="nw">或贴纸。</span></span></h2>
+    </header>
+    <div class="duo mark-duo">
+      <div class="sheet editor reveal">
+        <div class="bar" aria-hidden="true"><span class="pl">取消</span><b>标记痘痘</b><span class="pl">完成</span></div>
+        <div class="ed-photo">
+          <button class="canvas" type="button" aria-label="示例照片。点按或按回车键放置贴纸。" aria-describedby="mk-help">
+            <svg class="face" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s6"/></svg>
+            <span class="mks" aria-hidden="true"><svg class="mk" data-k="star" viewBox="-12 -12 24 24" style="left:40%;top:56%;--k:0"><use href="#k-star"/></svg><svg class="mk" data-k="star" viewBox="-12 -12 24 24" style="left:61%;top:56.8%;--k:1"><use href="#k-star"/></svg><svg class="mk" data-k="star" viewBox="-12 -12 24 24" style="left:52%;top:29.6%;--k:2"><use href="#k-star"/></svg></span>
+            <span class="cross" aria-hidden="true"></span>
+          </button>
+          <div class="seg sev" role="group" aria-label="痘痘类型"><button type="button" aria-pressed="true" data-sev="0">轻微</button><button type="button" aria-pressed="false" data-sev="1">较重</button></div>
+        </div>
+        <p class="hint" id="mk-help">点照片放一枚贴纸。<span class="kb">键盘：方向键移动，回车放置，退格删除。</span></p>
+        <div class="tools" role="group" aria-label="贴纸">
+          <button class="tool" type="button" aria-pressed="true" data-k="star"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-star"/></svg>星形</button>
+          <button class="tool" type="button" aria-pressed="false" data-k="flower"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-flower"/></svg>花朵<i class="plus">Plus</i></button>
+          <button class="tool" type="button" aria-pressed="false" data-k="heart"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-heart"/></svg>爱心<i class="plus">Plus</i></button>
+          <button class="tool" type="button" aria-pressed="false" data-k="box"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-box"/></svg>盒子</button>
+        </div>
+        <div class="ed-foot">
+          <p class="count" aria-live="polite" data-one="已标记 %d 颗痘痘" data-many="已标记 %d 颗痘痘">已标记 3 颗痘痘</p>
+          <button class="mini" type="button" data-act="undo">↶ 撤销</button>
+          <button class="mini" type="button" data-act="hide" aria-pressed="false">隐藏贴纸</button>
+        </div>
+      </div>
+      <div class="side reveal" style="--i:1">
+        <div class="sheet counter">
+          <p class="q-t">你看到了多少颗痘痘？</p>
+          <p class="cap">估计一个最接近的数字即可，结果会用于洞察。</p>
+          <div class="ctr" data-c="big"><span>🔴 较大或疼痛</span><div><button type="button" data-d="-1" aria-label="较少：较大或疼痛">−</button><output>0</output><button type="button" data-d="1" aria-label="更多：较大或疼痛">+</button></div></div>
+          <div class="ctr" data-c="small"><span>🟠 较小／轻微</span><div><button type="button" data-d="-1" aria-label="较少：较小／轻微">−</button><output>3</output><button type="button" data-d="1" aria-label="更多：较小／轻微">+</button></div></div>
+          <p class="acc" data-tpl="“较小／轻微”已按你的 %d 个标记填好。">“较小／轻微”已按你的 3 个标记填好。</p>
+        </div>
+        <p class="note">“较重”贴纸计入“较大或疼痛”。星形和绿色方框免费；花朵和爱心属于 Plus。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-bg="bg" id="tour">
+  <div class="stage-in">
+    <div class="wrap">
+      <ol class="rail" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      <div class="steps">
+        <article class="step is-on" data-step="0">
+          <div class="cap">
+            <p class="kicker">日记</p>
+            <h2 class="display"><b><span class="nw">你的一周，</span></b> <span class="lt"><span class="nw">一眼看清。</span></span></h2>
+            <p class="lede">记录了几天、痘痘的趋势、最好的一天，都在一张卡片里。</p>
+          </div>
+          <div class="phone"><div class="scr">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-big">日记</p>
+            <div class="app-card wkc">
+              <p class="wkc-h"><b>🗓️ 你的一周</b><span>11月23日至29日</span></p>
+              <p>7 天全都记录了，完美的一周！🎉</p>
+              <i class="bar-g"><i></i></i>
+              <p class="dn">较大或疼痛：每天 0.4 颗 ↓ 比上周少 1.0</p>
+              <p class="up">较小／轻微：每天 1.6 颗 ↑ 比上周多 0.1</p>
+              <p>★ 最好的一天：星期六，1 颗痘痘</p>
+              <div class="thumbs"><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s5"/></svg><figcaption>11月22日</figcaption></figure><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s3"/></svg><figcaption>11月29日</figcaption></figure></div>
+              <span class="app-btn">放大对比</span>
+            </div>
+          </div><div class="tabs" aria-hidden="true"><span class="on"><svg><use href="#i-journal"/></svg>日记</span><span><svg><use href="#i-cal"/></svg>日历</span><span><svg><use href="#i-gear"/></svg>设置</span></div></div>
+        </article>
+        <article class="step is-on" data-step="1">
+          <div class="cap">
+            <p class="kicker">日历</p>
+            <h2 class="display"><b><span class="nw">你的日历，</span></b> <span class="lt"><span class="nw">自己会上色。</span></span></h2>
+            <p class="lede">每个记录过的日子都有颜色。点一天就能看到它。</p>
+          </div>
+          <div class="phone"><div class="scr">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-big">2026年11月</p>
+            <div class="app-card cal">
+              <p class="cal-w" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></p>
+              <div class="cal-g" role="group" aria-label="2026年11月"><button type="button" class="l3" data-n="6" data-e="😣 🥱 🍬" aria-pressed="false" style="--i:1">1</button><button type="button" class="l3" data-n="6" data-e="🙂 😴 🥗" aria-pressed="false" style="--i:2">2</button><button type="button" class="l0" data-n="0" data-e="" style="--i:3">3</button><button type="button" class="l3" data-n="5" data-e="😐 😵 ☕️" aria-pressed="false" style="--i:4">4</button><button type="button" class="l3" data-n="6" data-e="😌 🥱 🍫" aria-pressed="false" style="--i:5">5</button><button type="button" class="l2" data-n="4" data-e="😣 😴 🥛" aria-pressed="false" style="--i:6">6</button><button type="button" class="l3" data-n="5" data-e="🙂 🛌 🍬" aria-pressed="false" style="--i:7">7</button><button type="button" class="l3" data-n="6" data-e="😫 😵 🥗" aria-pressed="false" style="--i:8">8</button><button type="button" class="l2" data-n="4" data-e="😐 🥱 💧" aria-pressed="false" style="--i:9">9</button><button type="button" class="l2" data-n="4" data-e="😌 😴 ☕️" aria-pressed="false" style="--i:10">10</button><button type="button" class="l3" data-n="5" data-e="😣 🛌 🍫" aria-pressed="false" style="--i:11">11</button><button type="button" class="l2" data-n="3" data-e="🙂 😵 🥛" aria-pressed="false" style="--i:12">12</button><button type="button" class="l2" data-n="4" data-e="😫 🥱 🍬" aria-pressed="false" style="--i:13">13</button><button type="button" class="l3" data-n="5" data-e="😐 😴 🥗" aria-pressed="false" style="--i:14">14</button><button type="button" class="l1" data-n="2" data-e="😌 🛌 💧" aria-pressed="false" style="--i:15">15</button><button type="button" class="l2" data-n="3" data-e="😣 😵 ☕️" aria-pressed="false" style="--i:16">16</button><button type="button" class="l2" data-n="4" data-e="🙂 🥱 🍫" aria-pressed="false" style="--i:17">17</button><button type="button" class="l1" data-n="2" data-e="😫 😴 🥛" aria-pressed="false" style="--i:18">18</button><button type="button" class="l2" data-n="3" data-e="😐 🛌 🍬" aria-pressed="false" style="--i:19">19</button><button type="button" class="l2" data-n="4" data-e="😌 😵 🥗" aria-pressed="false" style="--i:20">20</button><button type="button" class="l1" data-n="2" data-e="😣 🥱 💧" aria-pressed="false" style="--i:21">21</button><button type="button" class="l1" data-n="2" data-e="🙂 😴 ☕️" aria-pressed="false" style="--i:22">22</button><button type="button" class="l2" data-n="3" data-e="😫 🛌 🍫" aria-pressed="false" style="--i:23">23</button><button type="button" class="l1" data-n="1" data-e="😐 😵 🥛" aria-pressed="false" style="--i:24">24</button><button type="button" class="l1" data-n="2" data-e="😌 🥱 🍬" aria-pressed="false" style="--i:25">25</button><button type="button" class="l2" data-n="3" data-e="😣 😴 🥗" aria-pressed="false" style="--i:26">26</button><button type="button" class="l1" data-n="1" data-e="🙂 🛌 💧" aria-pressed="false" style="--i:27">27</button><button type="button" class="l1" data-n="1" data-e="😫 😵 ☕️" aria-pressed="false" style="--i:28">28</button><button type="button" class="l2" data-n="3" data-e="😐 🥱 🍫" aria-pressed="true" style="--i:29">29</button><button type="button" class="fut" disabled>30</button></div>
+            </div>
+            <div class="app-card cal-day" aria-live="polite" data-date="11月%d日" data-one="%d 颗痘痘" data-many="%d 颗痘痘" data-none="没有记录">
+              <svg viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s3"/></svg>
+              <p><b>11月29日</b><span class="cd-n">3 颗痘痘</span><span class="cd-e">😐 🥱 🍫</span></p>
+            </div>
+            <div class="app-card mo"><p class="pn-h">11月至今</p><p class="mo-r"><span><b>28</b>天已记录</span><span><b>↓ 50%</b>比 11月1日少</span></p></div>
+          </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>日记</span><span class="on"><svg><use href="#i-cal"/></svg>日历</span><span><svg><use href="#i-gear"/></svg>设置</span></div></div>
+        </article>
+        <article class="step is-on" data-step="2">
+          <div class="cap">
+            <p class="kicker">洞察</p>
+            <h2 class="display"><b><span class="nw">洞察，</span></b> <span class="lt"><span class="nw">跟着</span><span class="nw">你的痘痘走。</span></span></h2>
+            <p class="lede">每日状态、痘痘趋势和总数，都来自你自己的记录。</p>
+          </div>
+          <div class="phone"><div class="scr ins" data-show="trend">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-big">洞察</p>
+            <div class="seg app-seg" role="group" aria-label="洞察视图"><button type="button" aria-pressed="false" data-view="status">每日状态</button><button type="button" aria-pressed="true" data-view="trend">痘痘趋势</button><button type="button" aria-pressed="false" data-view="total">总数</button></div>
+            <div class="app-card pn" data-pn="trend">
+              <p class="pn-h">最近 14 天</p>
+              <svg class="chart" viewBox="-4 0 158 58" aria-hidden="true"><path class="grid" d="M0 6h150M0 29h150M0 52h150"/><polyline class="c-s" pathLength="1" points="0,6 12,14 23,6 35,14 46,14 58,21 69,14 81,21 92,29 104,21 115,29 127,29 138,29 150,29"/><polyline class="c-b" pathLength="1" points="0,37 12,37 23,29 35,37 46,37 58,44 69,37 81,44 92,44 104,44 115,52 127,44 138,52 150,44"/></svg>
+              <p class="lg"><span class="k-b">较大或疼痛</span><span class="k-s">较小／轻微</span></p>
+            </div>
+            <div class="app-card pn" data-pn="status">
+              <p class="pn-h">最近 4 周</p>
+              <div class="st-g" aria-hidden="true"><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i></div>
+              <p class="lg"><span class="k-1">清爽</span><span class="k-2">一些</span><span class="k-3">较多</span></p>
+            </div>
+            <div class="app-card pn" data-pn="total">
+              <p class="pn-h">最近 14 天标记的痘痘</p>
+              <p class="tot"><span>较大或疼痛</span><b>19</b></p><i class="tb b"><i style="--w:28%"></i></i>
+              <p class="tot"><span>较小／轻微</span><b>59</b></p><i class="tb s"><i style="--w:86%"></i></i>
+            </div>
+            <div class="app-card mo"><p class="pn-h">本月</p><p class="mo-r"><span><b>28</b>个记录日</span><span><b>3.5</b>平均每天痘痘数</span></p></div>
+            <div class="app-card">
+              <p class="pn-h">💡 规律</p>
+              <p>睡够 7–8 小时后的日子，痘痘更少。</p>
+            </div>
+          </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>日记</span><span class="on"><svg><use href="#i-cal"/></svg>日历</span><span><svg><use href="#i-gear"/></svg>设置</span></div></div>
+        </article>
+        <article class="step is-on" data-step="3">
+          <div class="cap">
+            <p class="kicker">日期对比 · Plus</p>
+            <h2 class="display"><b><span class="nw">变化，</span><span class="nw">看得见。</span></b></h2>
+            <p class="lede">把两天的照片叠在一起，或者并排看。</p>
+          </div>
+          <div class="phone"><div class="scr cmp" data-mode="overlay">
+            <div class="sb" aria-hidden="true"><b>9:41</b><i></i></div>
+            <p class="t-mid">日期对比</p>
+            <p class="row"><b>参考</b><span>2026年5月24日</span></p>
+            <p class="row"><b>待对齐</b><span>2026年11月19日</span></p>
+            <div class="seg app-seg" role="group" aria-label="对比视图"><button type="button" aria-pressed="true" data-cmp="overlay">叠加</button><button type="button" aria-pressed="false" data-cmp="side">并排</button></div>
+            <div class="cmp-v" aria-hidden="true"><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s7"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s2"/></svg></div>
+          </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>日记</span><span class="on"><svg><use href="#i-cal"/></svg>日历</span><span><svg><use href="#i-gear"/></svg>设置</span></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-bg="warm" id="compare">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">前后对比</p>
+      <h2 class="display"><b><span class="nw">拖一下，</span><span class="nw">就能对比。</span></b> <span class="lt"><span class="nw">同样的取景，</span><span class="nw">前后</span><span class="nw">一目了然。</span></span></h2>
+    </header>
+    <div class="duo">
+      <div class="ba reveal" style="--x:50%">
+        <svg class="ba-r" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s2"/></svg>
+        <svg class="ba-l" viewBox="0 0 100 125" aria-hidden="true"><use href="#face"/><use href="#s8"/></svg>
+        <span class="ba-h" aria-hidden="true"></span>
+        <span class="tag l" aria-hidden="true">2026年5月24日</span><span class="tag r" aria-hidden="true">2026年11月19日</span>
+        <input type="range" min="0" max="100" value="50" data-vt="显示 5月24日照片的 %d%" aria-valuetext="显示 5月24日照片的 50%" aria-label="对比位置">
+      </div>
+      <div class="side reveal tl" style="--i:1">
+        <div class="sheet">
+          <p class="q-t">🎞️ 延时视频</p>
+          <div class="tl-v" aria-hidden="true"><svg class="on" viewBox="0 0 100 125"><use href="#face"/><use href="#s8"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s7"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s6"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s4"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s3"/></svg><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s2"/></svg></div>
+          <div class="tl-s" role="group" aria-label="延时视频画面"><button type="button" aria-pressed="true">6月1日</button><button type="button" aria-pressed="false">7月1日</button><button type="button" aria-pressed="false">8月1日</button><button type="button" aria-pressed="false">9月1日</button><button type="button" aria-pressed="false">10月1日</button><button type="button" aria-pressed="false">11月1日</button></div>
+          <button class="pill tl-play" type="button">▶ 播放</button>
+        </div>
+        <p class="note">拍满 14 天照片后解锁延时视频。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grow" data-bg="bg" id="grow">
+  <div class="wrap">
+    <p class="kicker reveal">轻松起步</p>
+    <p class="lit-s"><span class="lw">先拍</span><span class="lw">一张</span><span class="lw nw">照片<span class="ic"><svg aria-hidden="true"><use href="#i-cam"/></svg></span>，</span><span class="lw">点几下</span><span class="lw nw">完成记录<span class="ic"><svg aria-hidden="true"><use href="#i-tap"/></svg></span>，</span><span class="lw">SpeckLog 会在 2 个照片日后</span><span class="lw u">加入日期对比，</span><span class="lw">7 个记录日后</span><span class="lw u">加入洞察和规律，</span><span class="lw">14 天后加入</span><span class="lw u nw">延时视频和实验</span><span class="lw nw">。<span class="ic"><svg aria-hidden="true"><use href="#i-spark"/></svg></span></span></p>
+    <ol class="unl">
+      <li data-at=".55"><b>2</b><span>个照片日</span><em>日期对比</em></li>
+      <li data-at=".75"><b>7</b><span>个记录日</span><em>洞察 · 规律</em></li>
+      <li data-at=".95"><b>14</b><span>天</span><em>延时视频 · 实验</em></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" data-bg="card" id="care">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">护理，放在一起</p>
+      <h2 class="display"><b><span class="nw">护理资料，</span><span class="nw">放在一起。</span></b> <span class="lt"><span class="nw">护肤流程、</span><span class="nw">治疗和</span><span class="nw">就诊文件，</span><span class="nw">都在一处。</span></span></h2>
+    </header>
+    <div class="chaps">
+      <article class="chap" style="--n:0">
+        <div class="chap-t"><p class="no">01 · 护肤流程</p><h3>跟着流程，一步一步来。</h3><p>早晚护肤流程，每一步都有计时。也可以在 Apple Watch 上运行。</p></div>
+        <div class="app-card rt live">
+          <p class="rt-h"><b>☀️ 早晨</b><span class="wt">⌚ 可在 Apple Watch 上运行</span></p>
+          <ol class="rt-p" aria-hidden="true"><li class="d"></li><li class="c"></li><li></li></ol>
+          <p class="rt-step">精华</p>
+          <p class="rt-tm" data-tpl="第 2/3 步 · 还剩 %s">第 2/3 步 · 还剩 1:30</p>
+          <p class="rt-n">下一步：保湿霜</p>
+        </div>
+      </article>
+      <article class="chap" style="--n:1">
+        <div class="chap-t"><p class="no">02 · 治疗和就诊文件</p><h3>治疗和文件，和照片放在一起。</h3><p>记下开始了什么治疗、什么时候开始，把就诊记录、处方照片和保险信息放在旁边。</p></div>
+        <div class="app-card tr">
+          <p class="tr-r"><b>💊 处方药膏</b><span>2026年9月2日起 · 每晚</span></p>
+          <p class="tr-r"><b>🧾 就诊记录</b><span>PDF</span></p>
+          <p class="tr-r"><b>🖼️ 处方标签</b><span>照片</span></p>
+          <p class="tr-r"><b>🪪 保险信息</b><span>私密保存</span></p>
+        </div>
+      </article>
+      <article class="chap" style="--n:2">
+        <div class="chap-t"><p class="no">03 · 就诊报告 <i class="plus">Plus</i></p><h3>带一份清楚的报告去就诊。</h3><p>一份 PDF，包含痘痘数量、治疗、习惯和关键照片，在你的 iPhone 上生成。可以分享、打印或隔空投送。</p></div>
+        <div class="paper">
+          <p class="pp-h"><b>就诊报告</b><span>2026年9月1日至11月29日</span></p>
+          <svg class="pp-c" viewBox="0 0 120 42" aria-hidden="true"><path class="pp-ax" d="M0 40.5h120M0 20.5h120"/><rect x="1" y="6" width="7" height="34" rx="1.5"/><rect x="11" y="9" width="7" height="31" rx="1.5"/><rect x="21" y="8" width="7" height="32" rx="1.5"/><rect x="31" y="13" width="7" height="27" rx="1.5"/><rect x="41" y="15" width="7" height="25" rx="1.5"/><rect x="51" y="14" width="7" height="26" rx="1.5"/><rect x="61" y="19" width="7" height="21" rx="1.5"/><rect x="71" y="22" width="7" height="18" rx="1.5"/><rect x="81" y="23" width="7" height="17" rx="1.5"/><rect x="91" y="27" width="7" height="13" rx="1.5"/><rect x="101" y="29" width="7" height="11" rx="1.5"/><rect x="111" y="31" width="7" height="9" rx="1.5"/></svg>
+          <p class="pp-l">每周痘痘数</p>
+          <div class="thumbs"><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s7"/></svg><figcaption>9月1日</figcaption></figure><figure><svg viewBox="0 0 100 125"><use href="#face"/><use href="#s3"/></svg><figcaption>11月29日</figcaption></figure></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-bg="warm" id="privacy">
+  <div class="mq live" role="group" aria-label="事实"><div class="mq-t"><ul><li>无需账户</li><li>没有广告</li><li>没有分析统计</li><li>离线可用</li><li>English + 中文</li><li>Plus 一次购买</li><li>iOS 17+</li></ul><ul aria-hidden="true"><li>无需账户</li><li>没有广告</li><li>没有分析统计</li><li>离线可用</li><li>English + 中文</li><li>Plus 一次购买</li><li>iOS 17+</li></ul></div></div>
+  <div class="wrap duo pv-duo">
+    <header class="sec-head reveal">
+      <p class="kicker">隐私</p>
+      <h2 class="display"><b><span class="nw">你的日记，</span><span class="nw">由你掌握。</span></b> <span class="lt"><span class="nw">无需账户，</span><span class="nw">没有跟踪。</span></span></h2>
+      <div class="ctas"><a class="pill" href="support-zh.html#try-specklog">试用公开测试版</a><a class="pill alt" href="privacy-zh.html">阅读隐私政策</a></div>
+    </header>
+    <ul class="sheet pv reveal" style="--i:1">
+      <li style="--i:0"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>照片和日记</b><span>保存在这台 iPhone 上</span></li>
+      <li style="--i:1"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>iCloud 同步</b><span>可选，使用你的私有 iCloud</span></li>
+      <li style="--i:2"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>SpeckLog 账户</b><span>无</span></li>
+      <li style="--i:3"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>广告和跟踪</b><span>无</span></li>
+      <li style="--i:4"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>分析统计</b><span>无</span></li>
+      <li style="--i:5"><svg aria-hidden="true" viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg><b>开发者访问</b><span>无法读取你的日记</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-bg="bg" id="plans">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker">价格</p>
+      <h2 class="display"><b><span class="nw">核心免费。</span></b> <span class="lt"><span class="nw">扩展</span><span class="nw">一次购买。</span></span></h2>
+    </header>
+    <div class="duo plans">
+      <div class="sheet plan reveal">
+        <p class="plan-n">免费</p>
+        <p class="cap">记录需要的一切，一直免费。</p>
+        <ul><li>每日照片和痘痘标记</li><li>点选式每日记录和痘痘计数</li><li>日记、连续记录和“你的一周”</li><li>日历、洞察和规律</li><li>实验</li><li>护肤流程，也能在 Apple Watch 上用</li><li>延时视频</li><li>备份和可选的 iCloud 同步</li></ul>
+      </div>
+      <div class="sheet plan plus-p reveal" style="--i:1">
+        <p class="plan-n">✨ SpeckLog Plus</p>
+        <p class="cap">一次购买，无需订阅。</p>
+        <ul><li>日期对比：并排或叠加</li><li>就诊报告（PDF）</li><li>主屏幕和锁定屏幕小组件</li><li>更多颜色、轮廓、贴纸和背景</li><li>延时视频和导出不带 SpeckLog 标记</li><li>以后新增的所有 Plus 功能</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" data-bg="tint" id="start">
+  <div class="wrap">
+    <h2 class="display reveal"><b><span class="nw">今天就开始。</span></b> <span class="lt"><span class="nw">一张照片</span><span class="nw">就够了。</span></span></h2>
+    <div class="ctas reveal" style="--i:1"><a class="pill" href="support-zh.html#try-specklog">试用公开测试版</a><a class="pill alt" href="#top">回到顶部</a></div>
+    <p class="muted disc">SpeckLog 帮你整理个人记录。医疗问题请咨询医生。</p>
+    <p class="links"><a href="support-zh.html#try-specklog">试用公开测试版</a> · <a href="faq-zh.html">常见问题</a> · <a href="privacy-zh.html">隐私政策</a> · <a href="support-zh.html">帮助与支持</a> · <a href="mailto:support@specklog.com">support@specklog.com</a></p>
+  </div>
+</section>
+
 </main>
-<script src="site.js?v=12"></script>
+<script src="site.js?v=13"></script>
+<script src="tldr.js?v=2" defer></script>
 </body>
 </html>
