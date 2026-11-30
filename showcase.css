@@ -1,0 +1,59 @@
+/* Frosted surfaces keep labels opaque. The colour wash sits behind the controls. */
+.landing {
+  --glass: color-mix(in srgb, var(--card) 94%, var(--salmon));
+  --etch: color-mix(in srgb, var(--text) 20%, transparent);
+  --rim: inset 0 1px 0 rgb(255 255 255 / .5), 0 18px 54px -30px rgb(64 32 26 / .4);
+}
+.hero {
+  background: radial-gradient(ellipse at 83% 31%, rgb(156 205 222 / .45), transparent 30%),
+    radial-gradient(ellipse at 67% 70%, rgb(224 169 216 / .4), transparent 38%),
+    radial-gradient(ellipse at 40% 85%, rgb(251 184 149 / .48), transparent 42%);
+}
+.hero .hero-h { max-width: 12ch; line-height: 1.02; letter-spacing: -.055em }
+:lang(zh) .hero .hero-h { max-width: 9em; line-height: 1.15; letter-spacing: -.035em }
+.hero .hero-h em { color: var(--hot); font-style: normal }
+.sample-panel, .catalog-group, .landing .sheet {
+  background: var(--glass); border: 1px solid var(--etch);
+  border-radius: 24px; box-shadow: var(--rim); color: var(--text);
+}
+.sample-panel { padding: clamp(18px, 3vw, 32px); text-align: start; min-width: 0 }
+.sample-panel h2, .sample-panel h3 { margin: 0 0 1rem; line-height: 1.15 }
+.sample-panel fieldset { padding: 0; margin: 1rem 0; border: 0 }
+.sample-panel legend, .sample-route { font-weight: 650; margin: 0 0 .6rem }
+.sample-route { color: var(--hot); font-size: .86rem }
+.preset-list, .demo-links { display: flex; gap: 8px; flex-wrap: wrap }
+.preset-list label, .sample-action, .demo-links a, .catalog-group summary {
+  display: inline-flex; gap: 8px; align-items: center; min-height: 44px;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.preset-list label, .sample-action { padding: 5px 14px; border: 1px solid var(--etch); border-radius: 18px }
+.preset-list label:has(:checked) { background: color-mix(in srgb, var(--salmon) 26%, var(--glass)); border-color: var(--hot) }
+.sample-action { background: var(--text); color: var(--card); font-weight: 700 }
+.sample-action:disabled { opacity: .55 }
+.sample-row { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px 0; border-top: 1px solid var(--etch) }
+.sample-row select { font: inherit; max-width: 100%; padding: 6px }
+.sample-panel output { display: block; font-weight: 650; margin-top: 8px }
+.demo-links { margin-top: 12px; column-gap: 20px }
+.demo-links a { color: var(--hot); text-underline-offset: 4px }
+.report-preview summary { cursor: pointer; font-weight: 700; padding: 12px 0 }
+.report-preview .paper { width: 100%; margin-top: 12px }
+.catalog-groups { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); align-items: start }
+.catalog-group { padding: 6px 16px; box-shadow: none; border-radius: 16px }
+.catalog-group summary { display: list-item; align-content: center }
+.catalog-group ul { padding-inline-start: 20px }
+.catalog-group li { margin-block: 9px }
+.position-control { display: grid; gap: 4px; font-size: 1.1em; padding: 5px }
+.position-control input { width: 100%; min-height: 32px }
+.cmp[data-mode=side] .position-control { display: none }
+.cmp[data-mode=overlay] .cmp-v svg + svg { transform: translateX(var(--position, 0%)) }
+.cmp[data-mode=overlay] .cmp-v { cursor: ew-resize; touch-action: pan-y; user-select: none }
+.report-preview:has(.report-stickers input:not(:checked)) .report-marks { display: none }
+.routine-audio { align-self: start; padding: 8px 14px; min-height: 44px; background: var(--glass); color: var(--text); border: 1px solid var(--etch); border-radius: 14px; cursor: pointer }
+.catalog-group > a { display: inline-block; padding-block: 8px; color: var(--hot) }
+
+.demo-sound { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--muted) }
+.demo-sound select { min-height: 44px; padding: 4px 12px; font: inherit; border-radius: 12px; color: var(--text); background: var(--glass); border: 1px solid var(--etch) }
+.sample-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 20px }
+.sample-strip figure { overflow: hidden; margin: 0; background: var(--card-app); border: 1px solid var(--etch); border-radius: 12px }
+.sample-strip svg { display: block; width: 100%; height: auto; background: #d4dee1 }
+.sample-strip figcaption { padding: 3px 8px; font-size: .76rem; font-weight: 650 }
