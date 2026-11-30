@@ -4,7 +4,7 @@
   const CHINESE = 'zh-Hans';
   const ENGLISH = 'en';
   // Launch checklist: set this to the live SpeckLog App Store listing URL after approval.
-  const APP_STORE_URL = '';
+  const APP_STORE_URL = 'https://apps.apple.com/app/id6832681427';
   const root = document.documentElement;
   const main = document.querySelector('main');
   if (!main) return;
