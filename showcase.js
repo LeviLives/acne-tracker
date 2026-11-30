@@ -120,7 +120,8 @@ document.addEventListener('change', event => {
     try {
       audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
       if (!buffers.has(pack)) {
-        const decoded = fetch('demo-sounds/' + pack + '.m4a').then(response => {
+        const version = pack === 'keyboard' ? '?v=2' : '';
+        const decoded = fetch('demo-sounds/' + pack + '.m4a' + version).then(response => {
           if (!response.ok) throw new Error('Sound pack unavailable');
           return response.arrayBuffer();
         }).then(data => audioContext.decodeAudioData(data)).catch(() => { buffers.delete(pack); });
