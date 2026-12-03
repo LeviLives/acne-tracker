@@ -50,6 +50,42 @@
     });
   }
 
+  // Tap sounds (SpeckLog's Soft click kit): one AudioContext made on the first tap or key, buffers decoded once.
+  // Only taps and keys play them, never scroll or animation. Any failure stays silent.
+  const SND = ['tap', 'mark', 'success', 'toggleOff'], bufs = {};
+  let soundOn = true, ac = null, gain = null, loading = null;
+  try { soundOn = localStorage.getItem('specklog-sound') !== 'off'; } catch {}
+  function audio() {
+    if (!soundOn) return null;
+    try {
+      if (!ac) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ac = new AC(); gain = ac.createGain(); gain.gain.value = .35; gain.connect(ac.destination);
+      }
+      if (ac.state === 'suspended') ac.resume().catch(() => {});
+      if (!loading) {
+        const ext = document.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"') ? 'm4a' : 'wav';
+        loading = Promise.all(SND.map(n => fetch(`sounds/${n}.${ext}?v=1`)
+          .then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); })
+          .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)))
+          .then(b => { bufs[n] = b; })
+          .catch(() => {})));
+      }
+    } catch { return null; }
+    return ac;
+  }
+  function play(name) {
+    const a = audio(), b = bufs[name], t0 = performance.now();
+    if (!a) return;
+    // The very first tap waits for the decode, but plays only if it's still in step with the tap.
+    if (!b) { loading?.then(() => { if (bufs[name] && performance.now() - t0 < 250) play(name); }); return; }
+    try { const src = a.createBufferSource(); src.buffer = b; src.connect(gain); src.start(); } catch {}
+  }
+  function soundBtn() { $('.sound-btn')?.setAttribute('aria-pressed', soundOn); }
+  addEventListener('pointerdown', () => { if (soundOn) audio(); }, { capture: true, passive: true });
+  addEventListener('keydown', () => { if (soundOn) audio(); }, { capture: true });
+
   function init() {
     ios.forEach(o => o.disconnect());
     const reveal = new IntersectionObserver(es => es.forEach(e => {
@@ -72,6 +108,7 @@
     if (ba) { sweep.observe(ba); ba.dataset.touched = ''; }
     ios = [reveal, live, bg, sweep];
     $('.motion-btn')?.setAttribute('aria-pressed', paused);
+    soundBtn();
     // Calendar days: say the date and the spot count, not just the number.
     const card = $('.cal-day');
     if (card) $$('.cal-g button:not(.fut)').forEach(b => {
@@ -160,6 +197,7 @@
     if (q.dataset.mode === 'one' || c.hasAttribute('data-none')) $$('.chip', q).forEach(b => b.setAttribute('aria-pressed', 'false'));
     else $('[data-none]', q).setAttribute('aria-pressed', 'false');
     c.setAttribute('aria-pressed', next);
+    play(next ? 'tap' : 'toggleOff');
     summary();
   }
   let toastTimer;
@@ -183,12 +221,19 @@
       paused = !paused;
       try { localStorage.setItem('specklog-motion', paused ? 'off' : 'on'); } catch {}
       applyMotion();
+    } else if (t.matches('.sound-btn')) {
+      soundOn = !soundOn;
+      try { localStorage.setItem('specklog-sound', soundOn ? 'on' : 'off'); } catch {}
+      soundBtn();
+      play('tap');
     } else if (t.matches('.photo')) {
+      play('mark');
       const [x, y] = e.detail ? pos($('.face', t), e) : [20 + Math.random() * 60, 30 + Math.random() * 50];
       const layer = $('.mks', t);
       addMark(layer, x, y, 'star', 8);
       $('.pill-n span', t).textContent = plural($('.pill-n', t), layer.children.length);
     } else if (t.matches('.streak')) {
+      play('tap');
       t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop');
       for (let i = 0; i < 5; i++) {
         const f = document.createElement('span');
@@ -198,19 +243,22 @@
       }
     } else if (t.matches('.chip')) chip(t);
     else if (t.matches('.save')) {
-      if (!$('.ci .chip[aria-pressed=true]')) { toast($('.toast').dataset.empty); return; }
+      if (!$('.ci .chip[aria-pressed=true]')) { play('tap'); toast($('.toast').dataset.empty); return; }
+      play('success');
       toast($('.toast').dataset.toast);
       const d = $('.day-chip'); d.textContent = d.dataset.done; d.classList.add('done');
     } else if (t.matches('.reset')) {
+      play('toggleOff');
       $$('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); summary();
       const d = $('.day-chip'); d.textContent = d.dataset.todo; d.classList.remove('done');
     } else if (t.matches('.canvas')) {
       const sev = $('[data-sev="1"]').getAttribute('aria-pressed') === 'true';
       const p = e.detail ? pos($('.face', t), e) : cross;
+      play('mark');
       addMark($('.mks', t), p[0], p[1], sev ? 'severe' : $('.tool[aria-pressed=true]').dataset.k, 24);
       editorCount();
     } else if (t.matches('[data-sev], .tool, [data-cmp], [data-view], .tl-s button, .cal-g button')) {
-      pick(t);
+      play('tap'); pick(t);
       if (t.dataset.cmp) t.closest('.scr').dataset.mode = t.dataset.cmp;
       if (t.dataset.view) t.closest('.scr').dataset.show = t.dataset.view;
       if (t.closest('.tl-s')) { clearInterval(tlTimer); frame(t.closest('.tl'), $$('button', t.parentElement).indexOf(t)); }
@@ -222,15 +270,18 @@
         $('use + use', card)?.remove();
         if (n) $('svg', card).insertAdjacentHTML('beforeend', `<use href="#s${n}"/>`);
       }
-    } else if (t.dataset.act === 'undo') { $('.editor .mks').lastElementChild?.remove(); editorCount(); }
+    } else if (t.dataset.act === 'undo') { play('toggleOff'); $('.editor .mks').lastElementChild?.remove(); editorCount(); }
     else if (t.dataset.act === 'hide') {
       const on = t.getAttribute('aria-pressed') !== 'true';
+      play(on ? 'tap' : 'toggleOff');
       t.setAttribute('aria-pressed', on); $('.canvas').classList.toggle('hide-mk', on);
     } else if (t.dataset.d) {
       const o = $('output', t.parentElement);
+      play(+t.dataset.d > 0 ? 'tap' : 'toggleOff');
       o.textContent = Math.max(0, +o.textContent + +t.dataset.d);
       o.classList.remove('bump'); void o.offsetWidth; o.classList.add('bump');
     } else if (t.matches('.tl-play')) {
+      play('tap');
       const tl = t.closest('.tl'); let i = 0;
       clearInterval(tlTimer); frame(tl, 0);
       tlTimer = setInterval(() => { if (++i > 5) clearInterval(tlTimer); else frame(tl, i); }, 300);
@@ -249,7 +300,7 @@
       cross = [clamp(cross[0] + d[0], 4, 96), clamp(cross[1] + d[1], 4, 96)];
       Object.assign($('.cross', c).style, { left: `${cross[0]}%`, top: `${cross[1]}%` });
     } else if (e.key === 'Backspace' || e.key === 'Delete') {
-      e.preventDefault(); $('.mks', c).lastElementChild?.remove(); editorCount();
+      e.preventDefault(); play('toggleOff'); $('.mks', c).lastElementChild?.remove(); editorCount();
     }
   });
 
