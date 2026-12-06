@@ -151,7 +151,7 @@ html:not(.js) .rot > span:not(.on){display:none}
 .dc-top b{font-size:26px;font-weight:800}
 .dc-top span, dt{color:var(--muted)}
 .dc-photo{border:3px solid var(--outline);border-radius:16px;overflow:hidden;align-self:start}
-.dc-photo svg{display:block;width:100%;height:auto}
+.dc-photo :is(svg, img){display:block;width:100%;height:auto;aspect-ratio:360 / 476;object-fit:cover}
 .dc-h{font-weight:700}
 .emo{font-size:26px;min-height:36px;letter-spacing:2px}
 .daycard dl{margin:0;display:grid;gap:6px;font-size:15px}
@@ -220,9 +220,9 @@ html:not(.js) .rot > span:not(.on){display:none}
 .cal-g .l0{background:none;box-shadow:inset 0 0 0 .15em color-mix(in srgb, var(--ink) 25%, transparent)}
 .cal-g .fut{opacity:.35;background:none;cursor:default}
 .cal-g [aria-pressed=true]{box-shadow:0 0 0 .2em var(--ink)}
-.stage-on .step:not(.is-on) .cal-g button:not(.fut){background:transparent;transition:none}
+.frames-on .step:not(.is-on) .cal-g button:not(.fut){background:transparent;transition:none}
 .cal-day{flex-direction:row;align-items:center;gap:1em}
-.cal-day svg{width:4.6em;flex:none;border:.2em solid var(--ink);border-radius:.9em}
+.cal-day :is(svg, img){width:4.6em;height:auto;aspect-ratio:360 / 476;object-fit:cover;flex:none;border:.2em solid var(--ink);border-radius:.9em}
 .cal-day p{display:flex;flex-direction:column;gap:.2em}
 .cal-day b{font-size:1.3em} .cd-e{font-size:1.4em}
 .mo-r{display:flex;gap:1em}
@@ -238,7 +238,7 @@ html:not(.js) .rot > span:not(.on){display:none}
 .grid{stroke:var(--ink14);stroke-width:.6}
 .c-b{stroke:var(--red);stroke-width:2.4} .c-s{stroke:var(--orange);stroke-width:2.4}
 .chart polyline{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease)}
-.stage-on .step:not(.is-on) .chart polyline{stroke-dashoffset:1;transition:none}
+.frames-on .step:not(.is-on) .chart polyline{stroke-dashoffset:1;transition:none}
 .lg{display:flex;gap:1em;flex-wrap:wrap;font-size:1.05em !important;color:var(--muted)}
 .lg span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.3em;border-radius:50%;vertical-align:-.05em}
 .k-b::before{background:var(--red)} .k-s::before{background:var(--orange)}
@@ -261,7 +261,7 @@ html:not(.js) .rot > span:not(.on){display:none}
 
 /* Before / after */
 .ba{position:relative;display:grid;max-width:380px;width:100%;margin:0 auto;border:3px solid var(--outline);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgb(60 25 10 / .4)}
-.ba svg{display:block;grid-area:1 / 1;width:100%;height:auto}
+.ba :is(svg, img){display:block;grid-area:1 / 1;width:100%;height:auto;aspect-ratio:360 / 476;object-fit:cover}
 .ba-l{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .ba-h{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1.5px #111;pointer-events:none}
 .ba-h::after{content:"‹ ›";position:absolute;top:50%;left:50%;display:grid;place-items:center;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:#111;border:3px solid #111;font-weight:800;font-size:18px;letter-spacing:2px}
@@ -271,7 +271,7 @@ html:not(.js) .rot > span:not(.on){display:none}
 .tag.l{left:12px} .tag.r{right:12px}
 .tl .sheet{display:flex;flex-direction:column;gap:14px}
 .tl-v{display:grid;width:60%;max-width:220px;margin:0 auto;border:3px solid var(--outline);border-radius:16px;overflow:hidden}
-.tl-v svg{display:block;grid-area:1 / 1;width:100%;height:auto;visibility:hidden}
+.tl-v :is(svg, img){display:block;grid-area:1 / 1;width:100%;height:auto;aspect-ratio:360 / 476;object-fit:cover;visibility:hidden}
 .tl-v .on{visibility:visible}
 .tl-s{display:grid;grid-template-columns:repeat(6, 1fr);gap:4px}
 .tl-s button{min-height:44px;padding:4px 2px;font-size:12px;font-weight:700;color:var(--muted);background:var(--fill);border:2px solid transparent;border-radius:10px}
@@ -370,7 +370,7 @@ html:not(.js) .rot > span:not(.on){display:none}
 }
 @media (min-width:600px){.duo{grid-template-columns:1fr 1fr}.side{position:sticky;top:32px}.daycard{grid-template-columns:120px 1fr}
 }
-@media (min-width:900px){.wrap{padding:0 32px}.hero{padding-top:64px}.hero-grid{gap:48px}.hero-copy .title-app-icon{width:48px}.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}.hero .ctas .pill{padding:0 26px;font-size:17px}.floats{display:flex}.mark-duo{grid-template-columns:minmax(0, 380px) minmax(0, 460px);justify-content:center}.chap-t{align-self:start}.side{position:sticky;top:32px}.duo{grid-template-columns:7fr 5fr;gap:48px}.pv-duo{grid-template-columns:1fr 1fr;align-items:center}.plans{grid-template-columns:1fr 1fr}.step{grid-template-columns:5fr 4fr}.chap{grid-template-columns:1fr 1fr;min-height:380px}.stage-on .stage{height:400vh;padding:0}.stage-on .stage-in{position:sticky;top:0;height:100vh;display:flex;align-items:center}.stage-on .stage .wrap{position:relative}.stage-on .steps{display:grid}.stage-on .step{grid-area:1 / 1}.stage-on .step .cap{opacity:0;transform:translateY(30px);transition:opacity .5s var(--ease), transform .5s var(--ease)}.stage-on .step.is-on .cap{opacity:1;transform:none}.stage-on .step .scr{opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease), transform .4s var(--ease)}.stage-on .step.is-on .scr{opacity:1;transform:none}.stage-on .step .tabs{opacity:0;transition:opacity .4s var(--ease)}.stage-on .step.is-on .tabs{opacity:1}.stage-on .step:not([data-step="0"]) .phone{background:transparent;border-color:transparent;box-shadow:none}.stage-on .step:not([data-step="0"]) .phone::before{display:none}.stage-on .step:not(.is-on){pointer-events:none}.stage-on .rail{display:flex;flex-direction:column;gap:10px;position:absolute;left:0;top:50%;transform:translateY(-50%);margin:0;padding:0;list-style:none}.stage-on .rail li{width:8px;height:8px;margin:0;border-radius:50%;background:color-mix(in srgb, var(--outline) 30%, transparent);transition:transform .3s, background-color .3s}.stage-on .rail li.on{background:var(--hot);transform:scale(1.5)}.stage-on .stage .cap{padding-left:32px}.phone{--w:300px}.js:not(.calm) .chap{position:sticky;top:calc(16px + var(--n) * 72px)}.js:not(.calm) .chaps{gap:40vh;padding-bottom:10vh}
+@media (min-width:900px){.wrap{padding:0 32px}.hero{padding-top:64px}.hero-grid{gap:48px}.hero-copy .title-app-icon{width:48px}.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}.hero .ctas .pill{padding:0 26px;font-size:17px}.floats{display:flex}.mark-duo{grid-template-columns:minmax(0, 380px) minmax(0, 460px);justify-content:center}.chap-t{align-self:start}.side{position:sticky;top:32px}.duo{grid-template-columns:7fr 5fr;gap:48px}.pv-duo{grid-template-columns:1fr 1fr;align-items:center}.plans{grid-template-columns:1fr 1fr}.step{grid-template-columns:5fr 4fr}.chap{grid-template-columns:1fr 1fr;min-height:380px}.phone{--w:300px}.js:not(.calm) .chap{position:sticky;top:calc(16px + var(--n) * 72px)}.js:not(.calm) .chaps{gap:40vh;padding-bottom:0}.js:not(.calm) .chaps::after{content:"";height:45vh}.frames-on .stage .cap{padding-left:0}}
 }
 @media (max-width:380px){.tl-s button{font-size:11px}.unl{grid-template-columns:1fr}
 }
@@ -383,3 +383,425 @@ body.landing-page .site-header{right:max(16px, env(safe-area-inset-right));botto
 .ctl-tog svg{width:22px;height:22px}
 .ctl-tog[aria-expanded=true]{background:var(--accent);color:var(--bg)}
 .ctl-tog:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Framed pages (2026-12-04). tldr.js adds .frames-on when motion is allowed: each .fr section is a scroll
+   track --len viewports long whose .fr-st stage stays pinned; neighbouring tracks overlap by --ov so the
+   next page fades in over the last one (opacity --o from tldr.js) and nothing appears to travel.
+   .tall marks a page whose content can't fit the viewport: it scrolls normally. Calm = plain sections. */
+.landing{--ov:60svh}
+#top{--len:.9} #how, #mark, #compare{--len:1.6} #how.hz{--len:2.7} #tour{--len:4.6} #grow{--len:1.9}
+.frames-on .fr:not(.tall){position:relative;height:calc(100svh + var(--len) * 100svh);padding:0}
+.frames-on .fr:not(.tall) + .fr:not(.tall){margin-top:calc(-100svh - var(--ov))}
+.frames-on .fr:not(.tall) > .fr-st{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(16px, 4svh, 40px);opacity:var(--o, 1)}
+.frames-on .hero.fr:not(.tall) > .fr-st{display:grid;align-content:center}
+.frames-on .fr.off > .fr-st{visibility:hidden}
+.frames-on .fr.dim > .fr-st{pointer-events:none}
+.frames-on .fr:not(.tall) .sec-head{margin-bottom:clamp(16px, 3.5svh, 48px)}
+.frames-on .fr:not(.tall) .unl{margin-top:clamp(20px, 5svh, 48px)}
+.frames-on .fr:not(.tall) .reveal{opacity:1;transform:none}
+/* Tour: four steps cross-fade inside one phone (only step 0 draws the phone body). */
+.frames-on .stage .steps{display:grid;gap:0}
+.frames-on .step{grid-area:1 / 1}
+.frames-on .step .cap{opacity:0;transform:translateY(30px);transition:opacity .5s var(--ease), transform .5s var(--ease)}
+.frames-on .step.is-on .cap{opacity:1;transform:none}
+.frames-on .step .scr{opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease), transform .4s var(--ease)}
+.frames-on .step.is-on .scr{opacity:1;transform:none}
+.frames-on .step .tabs{opacity:0;transition:opacity .4s var(--ease)}
+.frames-on .step.is-on .tabs{opacity:1}
+.frames-on .step:not([data-step="0"]) .phone{background:transparent;border-color:transparent;box-shadow:none}
+.frames-on .step:not([data-step="0"]) .phone::before{display:none}
+.frames-on .step:not(.is-on){pointer-events:none}
+.frames-on .stage .phone{--w:min(300px, 78vw, calc((100svh - 80px) * .484))}
+@media (max-width:899px){
+  .frames-on .step{gap:18px;align-content:space-between}
+  .frames-on .stage .phone{--w:min(300px, 78vw, calc((100svh - var(--cap-h, 250px) - 104px) * .484))}
+  .frames-on .step .display{font-size:clamp(30px, 8vw, 44px)}
+  .frames-on .step .lede{font-size:16px}
+}
+/* Page dots: one per framed page (the tour counts four). */
+.fr-dots{position:fixed;z-index:30;top:50%;left:max(8px, env(safe-area-inset-left));display:flex;flex-direction:column;gap:2px;margin:0;padding:0;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .3s, visibility .3s}
+.fr-dots.show{opacity:1;visibility:visible}
+.fr-dots button{display:grid;place-items:center;width:24px;height:22px;padding:0;background:none;border:0;cursor:pointer}
+.fr-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:color-mix(in srgb, var(--outline) 30%, transparent);transition:transform .3s, background-color .3s}
+.fr-dots button[aria-current=true]::before{background:var(--hot);transform:scale(1.5)}
+.fr-dots button:focus-visible{outline:3px solid var(--accent);outline-offset:0;border-radius:8px}
+@media (max-width:899px){.fr-dots{top:auto;bottom:max(6px, env(safe-area-inset-bottom));left:50%;flex-direction:row;transform:translateX(-50%)}.fr-dots button{width:18px;height:20px}.fr-dots button::before{width:6px;height:6px}}
+@media (min-width:900px){.frames-on .fr:not(.tall) .wrap{padding-left:64px}}
+
+/* Mark spots editor, like the app: pen paints a patterned area, Fish stamps a sticker, Erase, Pan. */
+.ed-photo{overflow:hidden}
+.ed-view{position:relative;display:block;width:100%;aspect-ratio:360 / 476;overflow:hidden;touch-action:none;cursor:crosshair;outline-offset:-3px}
+.ed-view[data-tool=pan]{cursor:grab}
+.ed-view[data-tool=pan].grabbing{cursor:grabbing}
+.ed-move{position:absolute;inset:0;will-change:transform}
+.ed-move img, .ed-move canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.ed-view:focus-visible .cross{display:block}
+.ed-view .mks{position:absolute;inset:0;pointer-events:none}
+.ed-view .mk{position:absolute;width:11%;height:auto;aspect-ratio:1;transform:translate(-50%, -50%)}
+.editor .sev{z-index:2;padding:3px;background:color-mix(in srgb, #fff 70%, transparent);backdrop-filter:blur(6px)}
+.editor .sev button{min-height:32px;color:#111}
+.editor .sev button[aria-pressed=true]{background:#111;color:#fff}
+.editor .hint{margin:14px 0 !important}
+.tools .tool svg{width:26px;height:26px}
+.ed-row{display:flex;align-items:center;gap:4px;margin-top:12px;flex-wrap:wrap}
+.sizes{display:flex;align-items:center;gap:2px;margin-right:auto}
+.sizes button, .ic-b, .stk-pick{display:grid;place-items:center;min-width:44px;height:44px;padding:0;background:none;border:0;border-radius:12px}
+.sizes i{display:block;border-radius:50%;background:color-mix(in srgb, var(--teal) 45%, transparent);border:1.5px solid var(--teal-ink)}
+.sizes [data-size="9"] i{width:8px;height:8px}
+.sizes [data-size="18"] i{width:16px;height:16px}
+.sizes [data-size="32"] i{width:26px;height:26px}
+.sizes [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--outline);border-radius:50%}
+.ic-b svg, .stk-pick svg{width:26px;height:26px}
+.ic-b:disabled{opacity:.35;cursor:default}
+.ic-b.del{gap:4px;grid-auto-flow:column;padding:0 6px;font-size:16px;font-weight:600}
+.stk-wrap{position:relative}
+.stk-menu{position:absolute;z-index:5;bottom:calc(100% + 6px);left:50%;display:grid;gap:2px;min-width:150px;padding:6px;transform:translateX(-50%);background:var(--card);border:2.5px solid var(--outline);border-radius:16px;box-shadow:0 18px 36px -16px rgb(40 20 10 / .45)}
+.stk-menu[hidden]{display:none}
+.stk-menu button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;font-size:15px;font-weight:600;background:none;border:0;border-radius:10px;text-align:start}
+.stk-menu button svg{width:22px;height:22px}
+.stk-menu [aria-checked=true]{background:var(--fill)}
+.stk-menu .plus{margin-left:auto}
+.frames-on #mark:not(.tall) .editor{--ed-w:min(100%, 380px, calc((100svh - 400px) * .7))}
+.frames-on #mark:not(.tall) .ed-photo{width:var(--ed-w);margin-inline:auto}
+.frames-on .fr:not(.tall) .display{font-size:clamp(32px, min(5.2vw, 6.6svh), 72px)}
+@media (min-width:900px){
+  .frames-on :is(#how, #mark):not(.tall) > .fr-st{display:grid;grid-template-columns:minmax(0, 7fr) minmax(0, 5fr);grid-template-areas:"main head" "main side";column-gap:48px;align-content:center}
+  .frames-on #mark:not(.tall) > .fr-st{grid-template-columns:auto minmax(0, 440px);justify-content:center}
+  .frames-on :is(#how, #mark):not(.tall) .duo{display:contents}
+  .frames-on :is(#how, #mark):not(.tall) .sec-head{grid-area:head;align-self:end}
+  .frames-on :is(#how, #mark):not(.tall) :is(.ci, .editor){grid-area:main;align-self:center}
+  .frames-on :is(#how, #mark):not(.tall) .side{grid-area:side;align-self:start;position:static}
+  .frames-on #mark:not(.tall) .editor{--ed-w:min(380px, calc((100svh - 330px) * .74))}
+  .frames-on #mark:not(.tall) .editor{width:calc(var(--ed-w) + 0px)}
+  .frames-on #mark:not(.tall) .ed-photo{width:auto;margin-inline:-18px}
+}
+.ed-row{flex-wrap:nowrap;gap:0}
+.sizes button{min-width:34px}
+.ic-b, .stk-pick{min-width:38px}
+.ic-b.del{padding:0 2px 0 6px;font-size:15px;white-space:nowrap}
+.ic-b.del svg{width:22px;height:22px}
+@media (min-width:900px){.frames-on #mark:not(.tall) .editor{--ed-w:min(372px, calc((100svh - 372px) * .72))}}
+/* Round 2: tour steps follow the scroll (--so from tldr.js), no timed fades. */
+.frames-on .step .cap, .frames-on .step.is-on .cap, .frames-on .step .scr, .frames-on .step.is-on .scr, .frames-on .step .tabs, .frames-on .step.is-on .tabs{opacity:var(--so, 0);transform:none;transition:none}
+/* Facts ticker: fixed at the top; it peeks down as Privacy arrives, stays through Price and goes back up (--my, round 4). */
+.frames-on .mq{position:fixed;z-index:25;top:0;left:0;right:0;margin:0;border-top:0;transform:translateY(var(--my, -105%));box-shadow:0 10px 24px -14px rgb(40 20 10 / .45)}
+.frames-on .mq.mq-off{visibility:hidden}
+/* (round 3) no extra room above Privacy: the ticker overlays the page while it wipes, so no visible gap. */
+/* Round 2: the selected sticker (app: turn handle above on a stem, resize at the corner, move handle below). */
+.ed-sel{position:absolute;z-index:3;border:1.5px dashed #fff;outline:1px solid rgb(0 0 0 / .35);pointer-events:none}
+.ed-sel[hidden]{display:none}
+/* Knobs as in the app (round 4): 26 pt white circles with an accent ring and the SF Symbol inside, the turn knob
+   above and the move knob below on 30 pt stems, resize at the corner (--k, --g scaled to the photo by tldr.js). */
+.ed-sel i{position:absolute;display:grid;place-items:center;box-sizing:border-box;width:var(--k);height:var(--k);margin:calc(var(--k) / -2);border-radius:50%;background:#fff;border:2px solid var(--teal);color:var(--teal);box-shadow:0 1px 4px rgb(0 0 0 / .35);pointer-events:auto;touch-action:none}
+.ed-sel{--k:26px;--g:30px}
+.ed-sel i svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ed-sel [data-h=rot]{left:50%;top:calc(var(--g) * -1);cursor:grab}
+.ed-sel [data-h=rot]::after, .ed-sel [data-h=move]::after{content:"";position:absolute;left:50%;width:1.5px;height:calc(var(--g) - var(--k) / 2);background:#fff;margin-left:-.75px;box-shadow:0 0 0 .5px rgb(0 0 0 / .35)}
+.ed-sel [data-h=rot]::after{top:calc(100% + 2px)}
+.ed-sel [data-h=move]{left:50%;top:calc(100% + var(--g));cursor:move}
+.ed-sel [data-h=move]::after{bottom:calc(100% + 2px)}
+.ed-sel [data-h=size]{left:100%;top:100%;cursor:nwse-resize}
+.ed-move{transform-origin:50% 50%}
+.stk-i, .sty-i{overflow:visible}
+.stk-menu .sty-i{width:22px;height:22px}
+
+/* Round 3 hero (2026-12-05): one full-size phone showing the whole Mark spots screen, across the full width.
+   Scrolling turns it into the time-lapse (photos land on a pile) and then the Calendar screen. */
+#top{--len:2}
+.hero-grid{width:100%;max-width:none;margin:0;padding:0 clamp(16px, 4vw, 72px);grid-template-columns:minmax(0, 1fr);gap:clamp(18px, 3vw, 56px)}
+.hero-copy{position:relative;z-index:2;max-width:640px}
+.hs{position:relative;z-index:1}
+.hs{--hw:min(calc(100vw - 32px), 460px, calc((100svh - 28px) * .4839))}
+.hs-phone{--w:var(--hw);box-shadow:0 0 0 3px var(--outline), 0 50px 90px -40px rgb(60 25 10 / .5)}
+.hs-scr{padding:0;gap:0;overflow:hidden}
+.hs-scr .sb{z-index:5}
+.hs-scr::after{content:"";position:absolute;z-index:6;left:50%;bottom:.6em;width:10em;height:.45em;margin-left:-5em;border-radius:1em;background:var(--text);opacity:.8;pointer-events:none}
+.hs-l{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:4.4em}
+.hs .bar{flex:none;height:3.8em;margin:0;padding:0 1.1em;font-size:1em;gap:.6em}
+.hs .bar b{font-size:1.55em}
+.hs .bar span{min-width:0;font-size:1.3em}
+.hs .bar .pl{min-width:0;padding:.3em .9em;border-width:.15em}
+.hs-ph{position:relative;flex:none;width:100%;aspect-ratio:360 / 476;background:#000}
+.hs-ph .ed-view{position:absolute;inset:0;width:100%;height:100%}
+.hs .sev{z-index:2;top:.8em;right:.8em;padding:.25em;background:color-mix(in srgb, #fff 70%, transparent);backdrop-filter:blur(6px)}
+.hs .sev button{color:#111}
+.hs .sev button[aria-pressed=true]{background:#111;color:#fff}
+.hs .sev button{min-height:2.6em;padding:0 1em;font-size:1.2em}
+.hs .hint{display:flex;align-items:center;justify-content:center;min-height:2.7em;margin:.5em 1.2em .4em !important;font-size:1.15em;line-height:1.25}
+.hs .tools{gap:.6em;padding:0 1.1em}
+.hs .tool{min-height:0;height:4.4em;padding:.4em .1em;gap:.2em;font-size:1.15em;border-width:.17em;border-radius:1em}
+.hs .tool svg, .hs .tool .stk-i{width:1.75em;height:1.75em}
+.hs .ed-row{margin:.35em 0 0;padding:0 .8em}
+.hs .sizes button{min-width:3.4em;height:3.4em}
+.hs .sizes [data-size="8"] i{width:.8em;height:.8em}
+.hs .sizes [data-size="16"] i{width:1.4em;height:1.4em}
+.hs .sizes [data-size="28"] i{width:2.2em;height:2.2em}
+.hs .ic-b{min-width:3.4em;height:3.4em}
+.hs .ic-b svg{width:2.2em;height:2.2em}
+.hs .ic-b.del{padding:0 .2em 0 .5em;font-size:1.25em}
+.hs .ic-b.del svg{width:1.6em;height:1.6em}
+.hs-ed :is(.bar, .hint, .tools, .ed-row, .sev){opacity:var(--chrome, 1)}
+.hs.hs-b .ed-view, .hs.hs-b .hs-ed :is(.tools, .ed-row, .sev){pointer-events:none}
+/* B: the time-lapse. Its chrome fades in over the editor's; the photos land in the same photo frame. */
+.hs-tl{z-index:2;visibility:hidden;pointer-events:none}
+.hs-tl > *{opacity:var(--tlc, 0)}
+.hs-tl .hs-ph{background:none}
+.hs-tl-d{margin:1em 1.2em .7em !important;font-size:1.5em;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.hs-tl-bar{display:block;height:.7em;margin:0 2.4em;border-radius:1em;background:var(--ink14);overflow:hidden}
+.hs-tl-bar i{display:block;height:100%;background:var(--teal);transform-origin:0 50%;transform:scaleX(var(--tp, 0))}
+/* The flying photos sit over the phone (not inside it), exactly on its photo frame: 1 em = --hw / 30, the frame
+   starts 9.2 em down (bezel 1 + status 4.4 + bar 3.8) and is 28 em wide. They start outside the phone and keep
+   one size all the way (round 4): only where they are and how see-through changes. The Calendar fades them (--pk). */
+.hs-pile{position:absolute;z-index:3;left:50%;top:calc(var(--hw) / 30 * 9.2);width:calc(var(--hw) / 30 * 28);aspect-ratio:360 / 476;margin-left:calc(var(--hw) / 30 * -14);font-size:calc(var(--hw) / 30);pointer-events:none;opacity:var(--pk, 1)}
+.hs-card{position:absolute;inset:0;visibility:hidden;border-radius:.9em;overflow:hidden;opacity:var(--co, 0);box-shadow:0 0 0 .25em var(--outline), 0 1.4em 2.2em -1.2em rgb(30 15 5 / .7);transform:translate(calc(var(--vx) * 108% * (1 - var(--e, 0)) + var(--dx) * var(--e, 0)), calc(var(--vy) * 108% * (1 - var(--e, 0)) + var(--dy) * var(--e, 0))) scale(.9) rotate(calc(var(--r) * var(--e, 0)));will-change:transform, opacity}
+.hs-card img, .hs-card canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* C: the Calendar screen comes up over everything; days fill one by one (--f). */
+.hs-calscr{z-index:4;gap:.9em;padding:4.4em 1.4em 0;background:var(--bg-warm);visibility:hidden;opacity:var(--ce, 0);transform:translateY(calc((1 - var(--ce, 0)) * 5%))}
+.hs-calscr .t-big{font-size:2.6em;margin-top:.3em}
+.hs-cal{gap:.6em;padding:1.1em 1em}
+.hs-cal .cal-w{display:grid;grid-template-columns:repeat(7, 1fr);text-align:center;font-size:1.15em;font-weight:700;color:var(--muted)}
+.hs-days{display:grid;grid-template-columns:repeat(7, 1fr);gap:.45em}
+.hs-days i{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:.7em;font-style:normal;font-weight:700;font-size:1.3em;background:color-mix(in srgb, var(--outline) 6%, transparent)}
+.hs-days i::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--f, 0)}
+.hs-days i b{position:relative;font-weight:700}
+.hs-days .l1::before{background:var(--s1)}
+.hs-days .l2::before{background:var(--s2)}
+.hs-days .l3::before{background:var(--salmon)}
+.hs-days .l0::before{box-shadow:inset 0 0 0 .15em var(--outline)}
+.hs-days .lf{color:var(--muted)}
+.hs-calscr .lg{font-size:1.15em !important}
+.hs-calscr .mo .pn-h{font-size:1.2em}
+.calm .hs-pile, .calm .hs-tl, .calm .hs-calscr{display:none}
+/* The three steps, beside the phone on wide screens (under the copy from 900 px). */
+.hs-steps{display:none;margin:0;padding:0;list-style:none;max-width:440px}
+.hs-steps li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;margin:0;opacity:calc(.3 + .7 * var(--sv, 1));transform:translateX(calc((1 - var(--sv, 1)) * 10px))}
+.hs-steps li > b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:3px solid var(--outline);background:var(--card);font-size:18px;font-weight:800}
+.hs-steps span{font-size:clamp(15px, 1.15vw, 18px);line-height:1.4;color:var(--muted)}
+.hs-steps strong{display:block;margin-bottom:4px;font-size:clamp(20px, 1.7vw, 27px);line-height:1.15;letter-spacing:-.015em;font-weight:800;color:var(--text)}
+:lang(zh) .hs-steps strong{letter-spacing:0}
+.calm .hs-steps li{opacity:1;transform:none}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:minmax(0, 1fr) auto;grid-template-rows:auto auto;row-gap:clamp(20px, 4svh, 44px)}
+  .hero-copy{grid-column:1;grid-row:1;align-self:end}
+  .hs{grid-column:2;grid-row:1 / span 2}
+  .hs-steps{display:grid;gap:clamp(10px, 2svh, 22px);grid-column:1;grid-row:2;align-self:start}
+  .hs{--hw:min(44vw, 460px, calc((100svh - 28px) * .4839))}
+  .hero-copy .hero-h{font-size:clamp(40px, 5.4vw, 84px)}
+  :lang(zh) .hero-copy .hero-h{font-size:clamp(40px, 5vw, 76px)}
+}
+@media (min-width:1200px){
+  .hero-grid{grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr);grid-template-rows:auto}
+  .hero-copy{grid-row:1;align-self:center}
+  .hs{grid-row:1}
+  .hs-steps{grid-column:3;grid-row:1;align-self:center;justify-self:start;gap:clamp(18px, 4svh, 40px)}
+}
+.frames-on .hero.fr:not(.tall) > .fr-st{padding-block:14px}
+/* Narrow screens: the copy sits above the phone and rises away as the scroll starts (tldr.js: --lift, --lq). */
+.frames-on .hero.fr.lifts:not(.tall) > .fr-st{align-content:start}
+.frames-on .hero.lifts > .fr-st > *{transform:translateY(calc(var(--lq, 0) * var(--lift, 0px) * -1))}
+.frames-on .hero.lifts .hero-copy{opacity:calc(1 - var(--lq, 0))}
+@media (max-width:899px){.frames-on .hero-copy .hero-h{margin:12px 0 10px}.frames-on .hero .ctas{margin:16px 0 8px}}
+
+/* Round 3: every animation follows the scroll; nothing plays on a timer or by itself. */
+.frames-on .w, .frames-on .rise, .frames-on .rot{animation:none}
+.frames-on .reveal, .frames-on .reveal.in{opacity:var(--rv, 1);transform:translateY(calc((1 - var(--rv, 1)) * 24px));transition:none}
+.frames-on .fr:not(.tall) .reveal{opacity:1;transform:none}
+.frames-on .pv path{transition:none;stroke-dashoffset:clamp(0, calc(1 - (var(--pv, 1) * 8 - var(--i, 0))), 1)}
+.frames-on .grow .unl li[data-at]:not(.x){transition:none;opacity:calc(.35 + .65 * var(--u, 1));transform:scale(calc(.94 + .06 * var(--u, 1)))}
+.frames-on .stage .step .cal-g button:not(.fut){position:relative;isolation:isolate;background:none;transition:none}
+.frames-on .stage .step .cal-g button:not(.fut)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:clamp(0, calc(var(--sp, 1) * 34 - var(--i, 0) - 2), 1)}
+.frames-on .stage .step .cal-g .l1::before{background:var(--s1)}
+.frames-on .stage .step .cal-g .l2::before{background:var(--s2)}
+.frames-on .stage .step .cal-g .l3::before{background:var(--salmon)}
+.frames-on .stage .step .chart polyline{transition:none;stroke-dashoffset:clamp(0, calc(1 - var(--sp, 1) * 1.15), 1)}
+/* Pen size dots (the buttons are 8 / 16 / 28 pt, like the app). */
+.sizes [data-size="8"] i{width:8px;height:8px}
+.sizes [data-size="16"] i{width:16px;height:16px}
+.sizes [data-size="28"] i{width:26px;height:26px}
+.hs-tl-r{display:flex;align-items:center;justify-content:space-between;margin:1.1em 2.4em 0 !important;font-size:1.15em;color:var(--muted);font-weight:600}
+.hs-tl-pb{display:grid;place-items:center;width:3.4em;height:3.4em;border-radius:50%;background:var(--text);color:var(--bg-warm)}
+.hs-tl-pb svg{width:1.6em;height:1.6em}
+.hs-dc{flex-direction:row;align-items:center;gap:1em}
+.hs-dc img{width:4.6em;height:auto;aspect-ratio:360 / 476;object-fit:cover;flex:none;border:.2em solid var(--ink);border-radius:.9em}
+.hs-dc p{display:flex;flex-direction:column;gap:.2em}
+.hs-dc b{font-size:1.3em}
+.hs-dc span{font-size:1.15em;color:var(--muted)}
+.hs-dc .cd-e{font-size:1.4em;color:inherit}
+
+/* Round 4 (2026-12-05) */
+/* Hero sticker picker: the row gets a little tighter so it fits beside the sizes. */
+.hs .sizes button{min-width:3em;height:3.2em}
+.hs .ic-b, .hs .stk-pick{min-width:3em;height:3.2em}
+.hs .stk-pick svg{width:2em;height:2em}
+.hs .stk-menu{bottom:calc(100% + .4em);font-size:15px}
+.hs .stk-menu button{min-height:36px}
+/* Spot marks: counts filled from the marks. */
+.seen{font-size:14px;color:var(--muted)}
+.seen:empty{display:none}
+/* Daily check-in: two slides (title, then the panel) that enter sideways with the scroll (--ax, --bx from tldr.js). */
+.ci-b{display:flex;justify-content:center}
+.ci{position:relative;width:min(600px, 100%);display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ci .bar{flex:none;margin:0;padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.ci .bar button.pl{background:none;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ci .bar button.save{border-color:var(--outline);width:auto;margin:0;background:var(--accent);color:var(--bg);font-weight:700}
+.ci-in{padding:4px 18px 28px}
+.ci-in:focus-visible{outline-offset:-3px}
+.ci-cnt.counter{display:grid;grid-template-columns:minmax(0, 46%) minmax(0, 1fr);gap:16px;align-items:start;padding:14px 0 16px}
+.ci-cq{display:flex;flex-direction:column;gap:6px}
+.ci-ph{position:relative;aspect-ratio:360 / 476;border:3px solid var(--outline);border-radius:16px;overflow:hidden;background:#000}
+.ci-ph img, .ci-ph canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.ci .q{padding:14px 0}
+.ses{margin-top:10px}
+.ses button{min-height:44px;font-size:16px}
+.rtn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px !important;padding:10px 12px;border-radius:14px;background:color-mix(in srgb, var(--outline) 7%, transparent)}
+.rtn > span{display:flex;flex-direction:column;gap:2px}
+.rtn > span > span{font-size:13px;color:var(--muted)}
+.app-pill{flex:none;font-style:normal;font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px;background:var(--ink);color:var(--card-app);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px;margin-top:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:72px;padding:10px 4px;font-size:13px;font-weight:600;line-height:1.2;background:color-mix(in srgb, #A0654D 7%, var(--card-app));border:2px solid var(--outline);border-radius:14px}
+.tile span{font-size:24px;line-height:1}
+.tile[aria-pressed=true]{color:var(--teal-ink);background:var(--sel);border:2.5px solid var(--teal);padding:9.5px 3.5px}
+.tg-r{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-size:15px}
+.tgl{position:relative;flex:none;width:51px;height:31px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb, var(--outline) 22%, transparent)}
+.tgl::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .3)}
+.tgl[aria-checked=true]{background:var(--green)}
+.tgl[aria-checked=true]::after{left:22px}
+.ci-l{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px !important;font-size:15px;font-weight:700;color:var(--teal-ink)}
+.ci .toast{position:absolute;z-index:3;left:50%;bottom:18px;margin:0 !important;white-space:nowrap;pointer-events:none;transform:translate(-50%, 14px)}
+.ci .toast.show{transform:translate(-50%, 0)}
+.ci-a .lede{margin-top:20px}
+@media (max-width:519px){.ci-cnt.counter{grid-template-columns:1fr}.ci-ph{width:min(72%, 260px);justify-self:center}.tiles{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+.frames-on .hz:not(.tall) > .fr-st{display:block;padding:0;overflow:hidden}
+.frames-on .hz-s{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(14px, 3svh, 32px) 16px}
+.frames-on .hz-a{transform:translateX(calc(var(--ax, 0) * 100vw))}
+.frames-on .hz-p{justify-content:center;transform:translateX(calc(var(--bx, 1) * 100vw))}
+.frames-on .hz-a .wrap{width:100%;max-width:1120px}
+.frames-on .hz .hz-a .display{font-size:clamp(40px, min(7.4vw, 11svh), 112px)}
+.frames-on #how .ci-a .lede{font-size:clamp(18px, 1.8vw, 24px);max-width:30em}
+.frames-on .hz-a .sec-head{margin:0;max-width:980px}
+.frames-on .ci{height:min(100%, 920px)}
+.frames-on .ci-in{flex:1;min-height:0;overflow-y:auto}
+.frames-on .hz:not(.hz-b) .hz-p, .frames-on .hz.hz-b .hz-a{pointer-events:none}
+@media (min-width:900px){.frames-on .hz-s{padding-inline:64px 32px}}
+.calm .ci-b, html:not(.frames-on) .ci-b{padding:0 16px;margin-top:8px}
+/* Real photos in the Journal week card and Compare Days (were drawn faces). */
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:360 / 476;object-fit:cover;border:.2em solid var(--ink);border-radius:1em}
+.cmp-v img{display:block;grid-area:1 / 1;width:100%;height:auto;aspect-ratio:360 / 476;object-fit:cover}
+.cmp-v img + img{opacity:.5}
+.cmp[data-mode=side] .cmp-v img{grid-area:auto;opacity:1}
+/* Before / after: the app's Compare Days Overlay. The later photo lies on the earlier one at the Blend value (--b). */
+.ba{display:flex;flex-direction:column;overflow:visible;border:0;border-radius:0;box-shadow:none}
+.ba-v{position:relative;display:grid;border:3px solid var(--outline);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgb(60 25 10 / .4);background:#000}
+.ba-t{opacity:var(--b, .5)}
+.ba .tag.l{opacity:calc(.45 + .55 * (1 - var(--b, .5)))}
+.ba .tag.r{opacity:calc(.45 + .55 * var(--b, .5))}
+.ba-s{display:flex;align-items:center;gap:14px;margin-top:14px;padding:4px 16px;font-weight:700;background:var(--card-app);border:2.5px solid var(--outline);border-radius:999px}
+.ba .ba-s input{position:static;flex:1;width:auto;height:44px;margin:0;opacity:1;cursor:pointer;accent-color:var(--teal)}
+.ba:has(input:focus-visible){outline:0}
+/* Time-lapse: sixteen days in a row, picked like calendar days. */
+.tl-d{text-align:center;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.tl-s{grid-template-columns:repeat(8, minmax(0, 1fr));gap:5px}
+.tl-s button{aspect-ratio:1;min-height:0;padding:0;font-size:14px;color:var(--text);background:var(--s1);border:2px solid transparent;border-radius:9px}
+.tl-s [aria-pressed=true]{background:var(--salmon);color:#2a1410;border-color:var(--outline)}
+/* Doctor report: the real report's pages, scrolling inside the card. */
+.paper.pdf{display:block;max-width:400px;height:min(540px, 72svh);padding:10px;overflow-y:auto;transform:none;background:#dcd7cf;border:3px solid var(--outline);border-radius:14px;overscroll-behavior-y:auto}
+.paper.pdf img{display:block;width:100%;height:auto;margin:0 0 10px;background:#fff;box-shadow:0 2px 6px rgb(0 0 0 / .18)}
+.paper.pdf img:last-child{margin:0}
+.paper.pdf:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Texture kit, first trial (design/texture-kit): grain only on the Calm start icons. Each icon is a soft gradient
+   with white grain, cut to the icon's own shape (mask from the same paths as the sprite). */
+.ic.tx-grain{display:inline-block;width:.85em;height:.85em;margin-left:.1em;vertical-align:-.08em;background:var(--tx-noise) 0 0 / 90px 90px, linear-gradient(135deg, var(--salmon) 10%, var(--hot) 75%);-webkit-mask:var(--tx-icon) center / contain no-repeat;mask:var(--tx-icon) center / contain no-repeat}
+.ic.tx-grain svg{visibility:hidden;margin:0}
+.ic.tx-grain:has(use[href="#i-cam"]){--tx-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.8' stroke-linejoin='round'%3E%3Cpath d='M3 8.5A2.5 2.5 0 0 1 5.5 6h2L9 4h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z'/%3E%3Ccircle cx='12' cy='13' r='3.6'/%3E%3C/g%3E%3C/svg%3E")}
+.ic.tx-grain:has(use[href="#i-tap"]){--tx-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 14V5.5a1.5 1.5 0 0 1 3 0V12l4.2.9a2 2 0 0 1 1.6 2.3l-.8 4.3a2 2 0 0 1-2 1.5h-4.6a2 2 0 0 1-1.7-.9L6 16.4a1.4 1.4 0 0 1 2.2-1.7z'/%3E%3Cpath d='M6.5 6.5a4.5 4.5 0 0 1 9 0' opacity='.5'/%3E%3C/g%3E%3C/svg%3E")}
+.ic.tx-grain:has(use[href="#i-spark"]){--tx-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26'%3E%3Cpath fill='%23000' d='M12 2c.9 5.2 2.2 6.6 8 7.5v1c-5.8.9-7.1 2.3-8 7.5h-1c-.9-5.2-2.2-6.6-8-7.5v-1c5.8-.9 7.1-2.3 8-7.5z'/%3E%3C/svg%3E")}
+:root{--tx-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.66'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Narrow phones: the Spot marks tool row fits the card (it was 19 px too wide at 375). */
+@media (max-width:420px){.mark-duo{grid-template-columns:minmax(0, 1fr)}.editor .sizes button{min-width:30px}.editor :is(.ic-b, .stk-pick){min-width:34px}.editor .ic-b.del{font-size:14px}}
+
+/* Round 5 (2026-12-05) */
+/* Pinned pages: only the shown page's stage takes the mouse, wheel and taps. A pinned section is a tall
+   scroll track and the next one overlaps it by --ov, so the next section's (empty) box used to lie over
+   the page on screen and swallow every wheel turn and click aimed at it (the check-in panel). */
+.frames-on .fr:not(.tall){pointer-events:none}
+.frames-on .fr:not(.tall) > .fr-st{pointer-events:auto;transform:translateY(var(--ty, 0px))}
+.frames-on .fr.dim > .fr-st{pointer-events:none}
+.frames-on .mq{pointer-events:auto}
+/* Page changes: the old page moves up and fades, the new one moves up into place (--ty, --o from tldr.js). */
+#how.hz{--len:2.3} #compare.hz{--len:2.45} #privacy{--len:1} #plans{--len:1.6} #start{--len:.9}
+/* The facts ticker slides on its own timer while it is down. */
+.frames-on .mq .mq-t{animation:mq 28s linear infinite}
+.frames-on .mq.mq-off .mq-t{animation-play-state:paused}
+/* Before and after + Time-lapse: one panel that fits the screen (it scrolls inside if it ever can't). */
+.hz-p .cmp-p{width:100%}
+.frames-on .cmp-p{max-height:100%;overflow-y:auto;padding-block:4px}
+.frames-on .cmp-p .duo{align-items:center;justify-items:center}
+.frames-on .cmp-p .side{position:static;width:100%}
+.frames-on .cmp-p .ba{max-width:none;width:min(100%, 420px, calc((100svh - 150px) * .756))}
+.frames-on .cmp-p .tl-v{width:min(60%, 220px, calc((100svh - 420px) * .756))}
+.frames-on .cmp-p .tl .sheet{max-width:460px;margin-inline:auto}
+.frames-on .cmp-p .note{text-align:center}
+@media (max-width:599px){
+  .frames-on .cmp-p .duo{gap:14px}
+  .frames-on .cmp-p .ba{width:min(100%, calc((100svh - 430px) * .756 * .55))}
+  .frames-on .cmp-p .ba-s{margin-top:8px}
+  .frames-on .cmp-p .tl-v{width:calc((100svh - 430px) * .756 * .45)}
+  .frames-on .cmp-p .tl .sheet{padding:12px 14px}
+  .frames-on .cmp-p .tl .note{display:none}
+}
+/* Privacy, Price and the ending are pinned pages too. The ticker sits over the top of the first two. */
+.frames-on :is(#privacy, #plans):not(.tall) > .fr-st{padding-top:calc(clamp(20px, 2.4vw, 30px) * 1.5 + 51px)}
+.frames-on #privacy:not(.tall) .pv-duo{align-items:center;width:100%}
+.frames-on #plans:not(.tall) .plan ul{max-height:calc(100svh - 360px);overflow-y:auto;overscroll-behavior-y:auto}
+@media (max-width:599px){
+  .frames-on #plans:not(.tall) .plans{gap:12px}
+  .frames-on #plans:not(.tall) .plan{padding:14px 16px}
+  .frames-on #plans:not(.tall) .plan ul{max-height:calc((100svh - 470px) / 2)}
+  .frames-on #privacy:not(.tall) .pv li{padding:10px 0}
+  .frames-on #privacy:not(.tall) .ctas{margin:18px 0 0}
+}
+.frames-on #start:not(.tall) > .fr-st{align-items:center}
+/* Mark spots fits one screen: the photo is sized by the height, the card keeps a readable width around it. */
+@media (min-width:900px){
+  .frames-on #mark:not(.tall) .editor{--ed-w:min(360px, calc((100svh - 372px) * .756));width:max(var(--ed-w), 380px)}
+  .frames-on #mark:not(.tall) .ed-photo{width:var(--ed-w);margin-inline:auto;border-radius:12px}
+  .frames-on #mark:not(.tall) .editor .hint{margin:10px 0 !important;font-size:14px}
+  .frames-on #mark:not(.tall) .editor .ed-row{margin-top:6px}
+}
+@media (min-width:600px){.frames-on .cmp-p .duo{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)}}
+.frames-on .cmp-p .tl .sheet{width:100%;box-sizing:border-box}
+@media (min-width:600px){.frames-on .cmp-p .tl-v{width:min(70%, 300px, calc((100svh - 400px) * .756))}}
+/* Phones: Spot marks (heading, editor, count card), Privacy and Price each fit one screen. */
+@media (max-width:599px){
+  .frames-on #mark:not(.tall) .mark-duo{gap:12px}
+  .frames-on #mark:not(.tall) .editor{--ed-w:min(100%, 300px, calc((100svh - 552px) * .756));padding:12px 14px}
+  .frames-on #mark:not(.tall) .editor .bar{margin:-2px -2px 10px}
+  .frames-on #mark:not(.tall) .editor .hint{display:none}
+  .frames-on #mark:not(.tall) .ed-photo{margin-inline:auto;border-radius:12px}
+  .frames-on #mark:not(.tall) .tools{margin-top:10px}
+  .frames-on #mark:not(.tall) .tool{flex-direction:row;justify-content:center;gap:5px;min-height:44px;padding:4px 2px;font-size:13px}
+  .frames-on #mark:not(.tall) .tools .tool svg{width:20px;height:20px}
+  .frames-on #mark:not(.tall) .ed-row{margin-top:4px}
+  .frames-on #mark:not(.tall) .counter{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 14px}
+  .frames-on #mark:not(.tall) .counter :is(.q-t, .acc){grid-column:1 / -1;font-size:15px}
+  .frames-on #mark:not(.tall) .counter :is(.cap, .seen){display:none}
+  .frames-on #mark:not(.tall) .ctr{flex-direction:column;align-items:flex-start;gap:4px;padding:6px 0;font-size:14px}
+  .frames-on #mark:not(.tall) .ctr button{width:36px;height:36px;font-size:19px;border-radius:11px}
+  .frames-on #mark:not(.tall) .mk-note{display:none}
+  .frames-on #privacy:not(.tall) .pv-duo{gap:16px}
+  .frames-on #privacy:not(.tall) .ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .frames-on #privacy:not(.tall) .ctas .pill{min-height:46px;padding:4px 10px;font-size:14px;line-height:1.2;text-align:center}
+  .frames-on #privacy:not(.tall) .pv li{padding:7px 0;font-size:15px}
+  .frames-on #plans:not(.tall) .plan ul{max-height:calc((100svh - 540px) / 2)}
+}
+/* Phones: the time-lapse card goes sideways (photo beside its date and Play, days below) so Before / after keeps a real size. */
+@media (max-width:599px){
+  .frames-on .cmp-p .ba{width:min(100%, calc((100svh - 425px) * .756))}
+  .frames-on .cmp-p .tl .sheet{display:grid;grid-template-columns:96px minmax(0, 1fr);grid-template-areas:"v t" "v d" "v p" "s s";column-gap:14px;row-gap:8px;align-items:center}
+  .frames-on .cmp-p .tl .q-t{grid-area:t}
+  .frames-on .cmp-p .tl-v{grid-area:v;width:100%;max-width:none;margin:0}
+  .frames-on .cmp-p .tl-d{grid-area:d;text-align:start}
+  .frames-on .cmp-p .tl-s{grid-area:s;margin-top:4px}
+  .frames-on .cmp-p .tl-play{grid-area:p;min-height:44px}
+  .frames-on .cmp-p .tag{top:8px;padding:4px 8px;font-size:12px}
+}
