@@ -130,6 +130,9 @@
           }
           g.el.style.setProperty('--ax', ax.toFixed(4)); g.el.style.setProperty('--bx', bx.toFixed(4));
           g.el.classList.toggle('hz-b', g.pin && bx < .5);
+          // Round 6: until the panel is all the way in, wheel and touch scroll the page (not the panel's own
+          // list), so a swap can't stall half way with the panel hanging off the edge.
+          g.el.classList.toggle('hz-mv', g.pin && bx > .01 && bx < 1);
         }
         if (g.pin) {
           g.el.style.setProperty('--o', o.toFixed(3));
@@ -217,7 +220,13 @@
         if (!AC) return null;
         ac = new AC({ latencyHint: 'interactive' }); gain = ac.createGain(); gain.gain.value = .35; gain.connect(ac.destination);
       }
-      if (ac.state !== 'running') ac.resume().catch(() => {});
+      // Safari (round 6): an iPhone touch's pointerdown is not a user gesture there (touchend and click
+      // are), so a context made on it stays suspended; every later gesture resumes it and plays one
+      // silent sample, the WebKit unlock. 'interrupted' is iOS's state after a call or another app's audio.
+      if (ac.state !== 'running') {
+        ac.resume().catch(() => {});
+        try { const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0); } catch {}
+      }
       if (!decoding) decoding = fetched.then(() => Promise.all(SND.map(n => raw[n] && new Promise((ok, no) => ac.decodeAudioData(raw[n].slice(0), ok, no))
         .then(b => { bufs[n] = b; }).catch(() => {}))));
     } catch { return null; }
@@ -234,6 +243,7 @@
   function soundBtn() { $('.sound-btn')?.setAttribute('aria-pressed', soundOn); }
   addEventListener('pointerdown', () => { if (soundOn) audio(); }, { capture: true, passive: true });
   addEventListener('keydown', () => { if (soundOn) audio(); }, { capture: true });
+  ['touchend', 'click'].forEach(ev => addEventListener(ev, () => { if (soundOn && ac?.state !== 'running') audio(); }, { capture: true, passive: true }));
 
   function init() {
     ios.forEach(o => o.disconnect());
@@ -255,7 +265,6 @@
       const n = +b.dataset.n;
       b.setAttribute('aria-label', `${fill(card.dataset.date, b.textContent)}, ${n ? plural(card, n) : card.dataset.none}`);
     });
-    foldControls();
     edInit();
     heroInit();
     bgNow = '';
@@ -323,28 +332,6 @@
     const tm = $('.rt-tm', rt);
     tm.textContent = fill(tm.dataset.tpl, `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`);
     rt.style.setProperty('--rt', `${(90 - secs) / .9}%`);
-  }
-
-  // Site controls (site.js): one round button opens them, so nothing sits on the demos.
-  function foldControls() {
-    const hdr = document.querySelector('.site-header');
-    if (!hdr) return;
-    let tog = hdr.querySelector('.ctl-tog');
-    if (!tog) {
-      hdr.classList.add('ctl-fold');
-      tog = document.createElement('button');
-      tog.type = 'button'; tog.className = 'ctl-tog'; tog.setAttribute('aria-expanded', 'false');
-      tog.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></g></svg>';
-      hdr.append(tog);
-      const set = open => { hdr.classList.toggle('open', open); tog.setAttribute('aria-expanded', open); };
-      tog.addEventListener('click', () => set(!hdr.classList.contains('open')));
-      document.addEventListener('click', e => { if (!hdr.contains(e.target)) set(false); });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && hdr.classList.contains('open')) { set(false); tog.focus(); }
-      });
-    }
-    const label = R.lang.startsWith('zh') ? '页面、语言和外观' : 'Pages, language and theme';
-    tog.setAttribute('aria-label', label); tog.title = label;
   }
 
   // Stickers: shared by the hero photo and the editor.
@@ -502,7 +489,7 @@
     const E = { marks: [], undo: [], redo: [], tool: 'pen', size: 16, style: curStyle, selId: 0, zoom: 1, pan: [0, 0], cross: [.5, .5], ghost: null, act: null, ptrs: new Map(), id: 1, q: [], raf: 0, r: null, vr: null, L: null };
     // Canvas pixels follow the shown size, with the device pixel ratio capped at 2.
     function size() {
-      const w = Math.round(clamp(move.clientWidth * Math.min(2, devicePixelRatio || 1), W, W * 2.4));
+      const w = Math.round(clamp(move.clientWidth * Math.min(2, devicePixelRatio || 1), W, W * 1.8));
       if (E.L && w === cv.width) return false;
       cv.width = w; cv.height = Math.round(w * H / W); E.L = layers(cv.width, cv.height);
       return true;
@@ -546,6 +533,8 @@
         : E.tool === 'sticker' ? (E.selId ? h.dataset.sel : fill(h.dataset.sticker, name.toLowerCase()))
         : h.dataset[E.tool];
       $('.h-t', h).textContent = t;
+      // Round 6: Spot marks keeps the hint off the page; it stays the photo's description and hover tip.
+      if (h.classList.contains('hint-q')) view.title = t;
     }
     function setTool(t) {
       E.tool = t; view.dataset.tool = t;
@@ -813,13 +802,16 @@
   // its saved marks) is the first time-lapse photo and fifteen more, each marked, fly in from outside the
   // phone (left, right, top, bottom in turn; their size never changes, only where they are and how
   // see-through) and land on it; C) the Calendar screen comes up and its days fill with colour one by one.
-  // B is a snap (round 5): crossing a scroll point plays it in a fixed 1.4 s, scrolling back past the point
-  // plays it backwards. C follows the scroll. On a narrow screen the copy sits above the phone and scrolls
+  // B is a snap (round 5): crossing a scroll point plays it on a clock, scrolling back past the point
+  // plays it backwards (3x faster). Round 6: the photos come four at a time, one from each side; each
+  // fades in fully where it starts, holds there ~1 s, then glides onto the deck (HB timings below). A card
+  // with six landed cards over it is hidden (it can't be seen, and on an iPhone every card is a layer). C follows the scroll. On a narrow screen the copy sits above the phone and scrolls
   // away first (--lift). The headline's changing word is on a timer too.
   const LV = [3, 3, 0, 3, 3, 2, 3, 3, 2, 2, 3, 2, 2, 3, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2, 0];
   const DIR = [[-1, 0], [1, 0], [0, -1], [0, 1]];
   let heroQ = '', lift = 0, heroLastQ = 0, hb = 0, hbT = 0, hbRaf = 0, hbAt = 0;
-  const HB_MS = 1400;
+  const HB = { gap: 1.6, fade: .45, hold: 1, move: .8 };
+  const HB_S = 3 * HB.gap + HB.fade + HB.hold + HB.move, HB_MS = HB_S * 1000;
   function heroInit() {
     const hs = $('.hs');
     if (!hs) return;
@@ -828,7 +820,7 @@
     pile.innerHTML = ''; days.innerHTML = '';
     for (let i = 1; i <= 15; i++) {
       const r = ((i * 37) % 11 - 5) * 1.1, dx = ((i * 53) % 9 - 4) * .6, dy = ((i * 29) % 7 - 3) * .6, [vx, vy] = DIR[(i - 1) % 4];
-      pile.insertAdjacentHTML('beforeend', `<div class="hs-card" data-i="${i}" style="--r:${r}deg;--dx:${dx}%;--dy:${dy}%;--vx:${vx};--vy:${vy}"><img src="photos/face-${pad2(i)}.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><canvas width="360" height="476"></canvas></div>`);
+      pile.insertAdjacentHTML('beforeend', `<div class="hs-card" data-i="${i}" style="--r:${r}deg;--dx:${dx}%;--dy:${dy}%;--vx:${vx};--vy:${vy}"><img src="photos/s/face-${pad2(i)}.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><canvas width="360" height="476"></canvas></div>`);
     }
     paintPile();
     for (let i = 0; i < 30; i++) days.insertAdjacentHTML('beforeend', `<i class="l${i === 29 ? 'f' : LV[i]}"><b>${i + 1}</b></i>`);
@@ -863,7 +855,7 @@
   }
   function hbStep(now) {
     const dt = Math.max(0, Math.min(300, now - hbAt)); hbAt = now;
-    hb = hbT > hb ? Math.min(hbT, hb + dt / HB_MS) : Math.max(hbT, hb - dt / HB_MS);
+    hb = hbT > hb ? Math.min(hbT, hb + dt / HB_MS) : Math.max(hbT, hb - 3 * dt / HB_MS);
     heroDraw();
     hbRaf = hb !== hbT ? requestAnimationFrame(hbStep) : 0;
   }
@@ -878,11 +870,14 @@
     hs.style.setProperty('--tp', qb.toFixed(4));
     hs.classList.toggle('hs-b', qb > 0);
     let landed = 1;
-    $$('.hs-card', hs).forEach((c, i) => {
-      const e = clamp((qb * 16.5 - i) / 1.5);
-      c.style.setProperty('--e', (1 - (1 - e) ** 3).toFixed(4));
-      c.style.setProperty('--co', clamp(e * 2.2).toFixed(3));
-      c.style.visibility = e > 0 ? 'visible' : 'hidden';
+    const T = qb * HB_S, cards = $$('.hs-card', hs);
+    const es = cards.map((c, i) => clamp((T - Math.floor(i / 4) * HB.gap - HB.fade - HB.hold) / HB.move));
+    cards.forEach((c, i) => {
+      const t0 = Math.floor(i / 4) * HB.gap, co = clamp((T - t0) / HB.fade), e = es[i];
+      const over = es.slice(i + 1).filter(x => x >= 1).length;
+      c.style.setProperty('--e', (e < .5 ? 4 * e ** 3 : 1 - (-2 * e + 2) ** 3 / 2).toFixed(4));
+      c.style.setProperty('--co', co.toFixed(3));
+      c.style.visibility = co > 0 && over < 6 ? 'visible' : 'hidden';
       if (e >= .6) landed++;
     });
     $('.hs-tl', hs).style.visibility = qb > 0 && qc < 1 ? 'visible' : 'hidden';
@@ -1000,7 +995,7 @@
         $('b', card).textContent = fill(card.dataset.date, t.textContent);
         $('.cd-n', card).textContent = n ? plural(card, n) : card.dataset.none;
         $('.cd-e', card).textContent = t.dataset.e;
-        $('img', card).src = `photos/face-${String(Math.round((+t.textContent - 1) / 28 * 15) + 1).padStart(2, '0')}.jpg`;
+        $('img', card).src = `photos/s/face-${String(Math.round((+t.textContent - 1) / 28 * 15) + 1).padStart(2, '0')}.jpg`;
       }
     } else if (t.dataset.d) {
       const o = $('output', t.parentElement);

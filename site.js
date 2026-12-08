@@ -94,7 +94,12 @@
 
   const header = document.createElement('header');
   header.className = 'site-header';
+  // Round 6 (2026-12-07): every control (policy versions, Pages, Language, Theme) sits in a drawer on
+  // the right edge behind one arrow tab; it slides out only when the arrow is tapped.
+  header.classList.add('side-drawer');
   header.innerHTML = `
+    <button class="drawer-tab" type="button" aria-expanded="false" aria-controls="site-drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="drawer-panel" id="site-drawer" inert>
     <div class="site-controls" role="group">
       <details class="site-pages">
         <summary class="site-control"><span class="pages-label"></span></summary>
@@ -103,8 +108,24 @@
       <button class="site-control language-control" type="button"><span class="control-label"></span><span class="control-value"></span></button>
       <button class="site-control theme-control" type="button"><span class="control-label"></span><span class="control-value"></span></button>
       <p class="site-status" role="status" hidden></p>
+    </div>
     </div>`;
   document.body.insertBefore(header, main);
+  const drawerTab = header.querySelector('.drawer-tab');
+  const drawer = header.querySelector('.drawer-panel');
+  function setDrawer(open) {
+    header.classList.toggle('open', open);
+    drawerTab.setAttribute('aria-expanded', String(open));
+    drawer.inert = !open;
+    if (!open) header.querySelector('.site-pages').open = false;
+  }
+  drawerTab.addEventListener('click', () => setDrawer(!header.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (header.classList.contains('open') && !header.contains(event.target)) setDrawer(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('open')) { setDrawer(false); drawerTab.focus(); }
+  });
 
   const controls = header.querySelector('.site-controls');
   const details = header.querySelector('.site-pages');
@@ -157,6 +178,8 @@
     const words = copy[language];
     const nameIndex = language === CHINESE ? 1 : 0;
     controls.setAttribute('aria-label', words.controls);
+    drawerTab.setAttribute('aria-label', words.controls);
+    drawerTab.title = words.controls;
     menu.setAttribute('aria-label', words.pages);
     summary.querySelector('.pages-label').textContent = words.pages;
     languageControl.querySelector('.control-label').textContent = words.language;
@@ -440,7 +463,7 @@
       versionList?.querySelector(`[data-version="${button.dataset.version}"]`)?.focus();
     });
     versionList = nav;
-    header.prepend(nav);
+    drawer.prepend(nav);
     document.body.classList.add('has-versions');
   }
 

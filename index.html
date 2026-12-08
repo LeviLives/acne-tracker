@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<link rel="stylesheet" href="site.css?v=14">
-<link rel="stylesheet" href="tldr.css?v=8">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="tldr.css?v=14">
 </head>
 <body class="landing-page">
 <svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false"><defs>
@@ -36,6 +36,7 @@
 <symbol id="i-redo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 14 5-5-5-5m5 5H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5 7 20.5h10l1-14M10 10.5v6M14 10.5v6"/></symbol>
 </defs></svg>
+<a class="app-badge" href="https://apps.apple.com/app/id6832681427" aria-label="Get SpeckLog on the App Store"><img src="specklog-app-icon.png?v=2" width="192" height="192" alt=""><span>SpeckLog</span></a>
 <main class="landing">
 
 <section class="hero fr" data-bg="tint" id="top">
@@ -92,7 +93,7 @@
           <p class="t-big">November 2026</p>
           <div class="app-card hs-cal"><p class="cal-w"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></p><div class="hs-days"></div></div>
           <p class="lg"><span class="k-1">Clear</span><span class="k-2">Some</span><span class="k-3">More</span></p>
-          <div class="app-card hs-dc"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><p><b>Nov 29</b><span>3 spots</span><span class="cd-e">😐 🥱 🍫</span></p></div>
+          <div class="app-card hs-dc"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><p><b>Nov 29</b><span>3 spots</span><span class="cd-e">😐 🥱 🍫</span></p></div>
           <div class="tabs"><span><svg aria-hidden="true"><use href="#i-journal"/></svg>Journal</span><span class="on"><svg aria-hidden="true"><use href="#i-cal"/></svg>Calendar</span><span><svg aria-hidden="true"><use href="#i-gear"/></svg>Settings</span></div>
         </div>
       </div></div>
@@ -119,7 +120,7 @@
           </div>
           <div class="seg sev" role="group" aria-label="Spot type"><button type="button" aria-pressed="true" data-sev="0">Mild</button><button type="button" aria-pressed="false" data-sev="1">Severe</button></div>
         </div>
-        <p class="hint" id="mk-help" data-pen="Paint over an area to reveal a pattern." data-pen-box="Color over the area like a highlighter." data-sticker="Drag to draw a %s, or tap a spot to drop one. Tap one to adjust it." data-sel="Drag it (or the handle below it) to move. Turn it with the handle above, resize it from the corner." data-erase="Tap or swipe over a sticker to remove it." data-pan="Drag to pan the photo. Pinch to zoom."><span class="h-t">Paint over an area to reveal a pattern.</span> <span class="kb">Keys: arrows move, Enter marks, + and − resize, [ and ] turn, Backspace undoes.</span></p>
+        <p class="hint hint-q" id="mk-help" data-pen="Paint over an area to reveal a pattern." data-pen-box="Color over the area like a highlighter." data-sticker="Drag to draw a %s, or tap a spot to drop one. Tap one to adjust it." data-sel="Drag it (or the handle below it) to move. Turn it with the handle above, resize it from the corner." data-erase="Tap or swipe over a sticker to remove it." data-pan="Drag to pan the photo. Pinch to zoom."><span class="h-t">Paint over an area to reveal a pattern.</span> <span class="kb">Keys: arrows move, Enter marks, + and − resize, [ and ] turn, Backspace undoes.</span></p>
         <p class="count sr" aria-live="polite" data-one="%d spot marked" data-many="%d spots marked"></p>
         <div class="tools" role="group" aria-label="Tools">
           <button class="tool" type="button" aria-pressed="true" data-tool="pen"><svg aria-hidden="true"><use href="#i-pen"/></svg>Pen</button>
@@ -135,17 +136,6 @@
           <button class="ic-b" type="button" data-act="redo" aria-label="Redo" title="Redo" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
           <button class="ic-b del" type="button" data-act="clear" disabled><svg aria-hidden="true"><use href="#i-trash"/></svg>Delete all</button>
         </div>
-      </div>
-      <div class="side reveal" style="--i:1">
-        <div class="sheet counter">
-          <p class="q-t">How many spots do you see?</p>
-          <p class="cap">Your best guess. Shown in Insights.</p>
-          <p class="seen" data-one="You marked %d spot on this day’s photos." data-many="You marked %d spots on this day’s photos."></p>
-          <div class="ctr" data-c="big"><span>🔴 Large / painful</span><div><button type="button" data-d="-1" aria-label="Fewer: Large / painful">−</button><output>0</output><button type="button" data-d="1" aria-label="More: Large / painful">+</button></div></div>
-          <div class="ctr" data-c="small"><span>🟠 Small / mild</span><div><button type="button" data-d="-1" aria-label="Fewer: Small / mild">−</button><output>0</output><button type="button" data-d="1" aria-label="More: Small / mild">+</button></div></div>
-          <p class="acc" data-tpl="Filled in from your marks: %m mild, %s severe."></p>
-        </div>
-        <p class="note mk-note">Severe marks count as Large / painful, Mild ones as Small / mild. Star and the green Box are free; Flower, Lucky star, Fish and Heart come with Plus.</p>
       </div>
     </div>
   </div>
@@ -167,7 +157,7 @@
         <div class="bar"><button class="pl ci-cancel" type="button">Cancel</button><b>Daily check-in</b><button class="pl save" type="button">Save</button></div>
         <div class="ci-in" tabindex="0" role="region" aria-label="Daily check-in (scrolls inside)">
           <div class="counter ci-cnt">
-            <div class="ci-ph"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><canvas width="720" height="952" aria-hidden="true"></canvas></div>
+            <div class="ci-ph"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><canvas width="720" height="952" aria-hidden="true"></canvas></div>
             <div class="ci-cq">
               <p class="q-t">How many spots do you see?</p>
               <p class="cap">Your best guess. Shown in Insights.</p>
@@ -231,7 +221,7 @@
               <p class="dn">Large / painful: 0.4 a day ↓ 1.0 vs last week</p>
               <p class="up">Small / mild: 1.6 a day ↑ 0.1 vs last week</p>
               <p>★ Best day: Saturday, 1 spot</p>
-              <div class="thumbs"><figure><img src="photos/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>Nov 22</figcaption></figure><figure><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>Nov 29</figcaption></figure></div>
+              <div class="thumbs"><figure><img src="photos/s/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>Nov 22</figcaption></figure><figure><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>Nov 29</figcaption></figure></div>
               <span class="app-btn">Compare up close</span>
             </div>
           </div><div class="tabs" aria-hidden="true"><span class="on"><svg><use href="#i-journal"/></svg>Journal</span><span><svg><use href="#i-cal"/></svg>Calendar</span><span><svg><use href="#i-gear"/></svg>Settings</span></div></div>
@@ -250,7 +240,7 @@
               <div class="cal-g" role="group" aria-label="November 2026"><button type="button" class="l3" data-n="6" data-e="😣 🥱 🍬" aria-pressed="false" style="--i:1">1</button><button type="button" class="l3" data-n="6" data-e="🙂 😴 🥗" aria-pressed="false" style="--i:2">2</button><button type="button" class="l0" data-n="0" data-e="" style="--i:3">3</button><button type="button" class="l3" data-n="5" data-e="😐 😵 ☕️" aria-pressed="false" style="--i:4">4</button><button type="button" class="l3" data-n="6" data-e="😌 🥱 🍫" aria-pressed="false" style="--i:5">5</button><button type="button" class="l2" data-n="4" data-e="😣 😴 🥛" aria-pressed="false" style="--i:6">6</button><button type="button" class="l3" data-n="5" data-e="🙂 🛌 🍬" aria-pressed="false" style="--i:7">7</button><button type="button" class="l3" data-n="6" data-e="😫 😵 🥗" aria-pressed="false" style="--i:8">8</button><button type="button" class="l2" data-n="4" data-e="😐 🥱 💧" aria-pressed="false" style="--i:9">9</button><button type="button" class="l2" data-n="4" data-e="😌 😴 ☕️" aria-pressed="false" style="--i:10">10</button><button type="button" class="l3" data-n="5" data-e="😣 🛌 🍫" aria-pressed="false" style="--i:11">11</button><button type="button" class="l2" data-n="3" data-e="🙂 😵 🥛" aria-pressed="false" style="--i:12">12</button><button type="button" class="l2" data-n="4" data-e="😫 🥱 🍬" aria-pressed="false" style="--i:13">13</button><button type="button" class="l3" data-n="5" data-e="😐 😴 🥗" aria-pressed="false" style="--i:14">14</button><button type="button" class="l1" data-n="2" data-e="😌 🛌 💧" aria-pressed="false" style="--i:15">15</button><button type="button" class="l2" data-n="3" data-e="😣 😵 ☕️" aria-pressed="false" style="--i:16">16</button><button type="button" class="l2" data-n="4" data-e="🙂 🥱 🍫" aria-pressed="false" style="--i:17">17</button><button type="button" class="l1" data-n="2" data-e="😫 😴 🥛" aria-pressed="false" style="--i:18">18</button><button type="button" class="l2" data-n="3" data-e="😐 🛌 🍬" aria-pressed="false" style="--i:19">19</button><button type="button" class="l2" data-n="4" data-e="😌 😵 🥗" aria-pressed="false" style="--i:20">20</button><button type="button" class="l1" data-n="2" data-e="😣 🥱 💧" aria-pressed="false" style="--i:21">21</button><button type="button" class="l1" data-n="2" data-e="🙂 😴 ☕️" aria-pressed="false" style="--i:22">22</button><button type="button" class="l2" data-n="3" data-e="😫 🛌 🍫" aria-pressed="false" style="--i:23">23</button><button type="button" class="l1" data-n="1" data-e="😐 😵 🥛" aria-pressed="false" style="--i:24">24</button><button type="button" class="l1" data-n="2" data-e="😌 🥱 🍬" aria-pressed="false" style="--i:25">25</button><button type="button" class="l2" data-n="3" data-e="😣 😴 🥗" aria-pressed="false" style="--i:26">26</button><button type="button" class="l1" data-n="1" data-e="🙂 🛌 💧" aria-pressed="false" style="--i:27">27</button><button type="button" class="l1" data-n="1" data-e="😫 😵 ☕️" aria-pressed="false" style="--i:28">28</button><button type="button" class="l2" data-n="3" data-e="😐 🥱 🍫" aria-pressed="true" style="--i:29">29</button><button type="button" class="fut" disabled>30</button></div>
             </div>
             <div class="app-card cal-day" aria-live="polite" data-date="Nov %d" data-one="%d spot" data-many="%d spots" data-none="Not logged">
-              <img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async">
+              <img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async">
               <p><b>Nov 29</b><span class="cd-n">3 spots</span><span class="cd-e">😐 🥱 🍫</span></p>
             </div>
             <div class="app-card mo"><p class="pn-h">November so far</p><p class="mo-r"><span><b>28</b>days logged</span><span><b>↓ 50%</b>spots since Nov 1</span></p></div>
@@ -300,7 +290,7 @@
             <p class="row"><b>Reference</b><span>May 24, 2026</span></p>
             <p class="row"><b>To be positioned</b><span>Nov 19, 2026</span></p>
             <div class="seg app-seg" role="group" aria-label="Compare view"><button type="button" aria-pressed="true" data-cmp="overlay">Overlay</button><button type="button" aria-pressed="false" data-cmp="side">Side by side</button></div>
-            <div class="cmp-v" aria-hidden="true"><img src="photos/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
+            <div class="cmp-v" aria-hidden="true"><img src="photos/s/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
           </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>Journal</span><span class="on"><svg><use href="#i-cal"/></svg>Calendar</span><span><svg><use href="#i-gear"/></svg>Settings</span></div></div>
         </article>
       </div>
@@ -329,7 +319,7 @@
           <div class="side reveal tl" style="--i:1">
             <div class="sheet">
               <p class="q-t">🎞️ Time-lapse</p>
-              <div class="tl-v" aria-hidden="true"><img class="on" src="photos/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-02.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-03.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-04.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-05.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-06.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-07.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-08.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-09.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-11.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-12.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-13.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-14.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-15.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
+              <div class="tl-v" aria-hidden="true"><img class="on" src="photos/s/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-02.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-03.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-04.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-05.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-06.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-07.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-08.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-09.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-11.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-12.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-13.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-14.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-15.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
               <p class="tl-d" aria-hidden="true">Nov 14</p><div class="tl-s" role="group" aria-label="Time-lapse days"><button type="button" aria-pressed="true" aria-label="Nov 14">14</button><button type="button" aria-pressed="false" aria-label="Nov 15">15</button><button type="button" aria-pressed="false" aria-label="Nov 16">16</button><button type="button" aria-pressed="false" aria-label="Nov 17">17</button><button type="button" aria-pressed="false" aria-label="Nov 18">18</button><button type="button" aria-pressed="false" aria-label="Nov 19">19</button><button type="button" aria-pressed="false" aria-label="Nov 20">20</button><button type="button" aria-pressed="false" aria-label="Nov 21">21</button><button type="button" aria-pressed="false" aria-label="Nov 22">22</button><button type="button" aria-pressed="false" aria-label="Nov 23">23</button><button type="button" aria-pressed="false" aria-label="Nov 24">24</button><button type="button" aria-pressed="false" aria-label="Nov 25">25</button><button type="button" aria-pressed="false" aria-label="Nov 26">26</button><button type="button" aria-pressed="false" aria-label="Nov 27">27</button><button type="button" aria-pressed="false" aria-label="Nov 28">28</button><button type="button" aria-pressed="false" aria-label="Nov 29">29</button></div>
               <button class="pill tl-play" type="button">▶ Play</button>
             </div>
@@ -381,7 +371,7 @@
       </article>
       <article class="chap" style="--n:2">
         <div class="chap-t"><p class="no">03 · Doctor Report <i class="plus">Plus</i></p><h3>Bring a clear report to your visit.</h3><p>A PDF of your spot counts, treatments, habits and key photos, made on your iPhone. Share, print or AirDrop it.</p></div>
-        <div class="paper pdf" tabindex="0" role="region" aria-label="Doctor visit report, 7 pages (scrolls inside)"><img src="photos/report-1.webp" width="1000" height="1294" alt="Doctor visit report, page 1 of 7" loading="lazy" decoding="async"><img src="photos/report-2.webp" width="1000" height="1294" alt="Doctor visit report, page 2 of 7" loading="lazy" decoding="async"><img src="photos/report-3.webp" width="1000" height="1294" alt="Doctor visit report, page 3 of 7" loading="lazy" decoding="async"><img src="photos/report-4.webp" width="1000" height="1294" alt="Doctor visit report, page 4 of 7" loading="lazy" decoding="async"><img src="photos/report-5.webp" width="1000" height="1294" alt="Doctor visit report, page 5 of 7" loading="lazy" decoding="async"><img src="photos/report-6.webp" width="1000" height="1294" alt="Doctor visit report, page 6 of 7" loading="lazy" decoding="async"><img src="photos/report-7.webp" width="1000" height="1294" alt="Doctor visit report, page 7 of 7" loading="lazy" decoding="async"></div>
+        <div class="paper pdf" tabindex="0" role="region" aria-label="Doctor visit report, 7 pages (scrolls inside)"><img src="photos/report-1.webp" srcset="photos/s/report-1.webp 600w, photos/report-1.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="Doctor visit report, page 1 of 7" loading="lazy" decoding="async"><img src="photos/report-2.webp" srcset="photos/s/report-2.webp 600w, photos/report-2.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="Doctor visit report, page 2 of 7" loading="lazy" decoding="async"><img src="photos/report-3.webp" srcset="photos/s/report-3.webp 600w, photos/report-3.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="Doctor visit report, page 3 of 7" loading="lazy" decoding="async"><img src="photos/report-4.webp" srcset="photos/s/report-4.webp 600w, photos/report-4.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="Doctor visit report, page 4 of 7" loading="lazy" decoding="async"><img src="photos/report-5.webp" srcset="photos/s/report-5.webp 600w, photos/report-5.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="Doctor visit report, page 5 of 7" loading="lazy" decoding="async"><img src="photos/report-6.webp" srcset="photos/s/report-6.webp 600w, photos/report-6.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="Doctor visit report, page 6 of 7" loading="lazy" decoding="async"><img src="photos/report-7.webp" srcset="photos/s/report-7.webp 600w, photos/report-7.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="Doctor visit report, page 7 of 7" loading="lazy" decoding="async"></div>
       </article>
     </div>
   </div>
@@ -439,7 +429,7 @@
 </section>
 
 </main>
-<script src="site.js?v=14"></script>
-<script src="tldr.js?v=8" defer></script>
+<script src="site.js?v=16"></script>
+<script src="tldr.js?v=9" defer></script>
 </body>
 </html>

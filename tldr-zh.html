@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<link rel="stylesheet" href="site.css?v=14">
-<link rel="stylesheet" href="tldr.css?v=8">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="tldr.css?v=14">
 </head>
 <body class="landing-page">
 <svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false"><defs>
@@ -36,6 +36,7 @@
 <symbol id="i-redo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 14 5-5-5-5m5 5H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5 7 20.5h10l1-14M10 10.5v6M14 10.5v6"/></symbol>
 </defs></svg>
+<a class="app-badge" href="https://apps.apple.com/app/id6832681427" aria-label="在 App Store 下载 SpeckLog"><img src="specklog-app-icon.png?v=2" width="192" height="192" alt=""><span>SpeckLog</span></a>
 <main class="landing">
 
 <section class="hero fr" data-bg="tint" id="top">
@@ -92,7 +93,7 @@
           <p class="t-big">2026年11月</p>
           <div class="app-card hs-cal"><p class="cal-w"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></p><div class="hs-days"></div></div>
           <p class="lg"><span class="k-1">清爽</span><span class="k-2">一些</span><span class="k-3">较多</span></p>
-          <div class="app-card hs-dc"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><p><b>11月29日</b><span>3 颗痘痘</span><span class="cd-e">😐 🥱 🍫</span></p></div>
+          <div class="app-card hs-dc"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><p><b>11月29日</b><span>3 颗痘痘</span><span class="cd-e">😐 🥱 🍫</span></p></div>
           <div class="tabs"><span><svg aria-hidden="true"><use href="#i-journal"/></svg>日记</span><span class="on"><svg aria-hidden="true"><use href="#i-cal"/></svg>日历</span><span><svg aria-hidden="true"><use href="#i-gear"/></svg>设置</span></div>
         </div>
       </div></div>
@@ -119,7 +120,7 @@
           </div>
           <div class="seg sev" role="group" aria-label="痘痘类型"><button type="button" aria-pressed="true" data-sev="0">轻微</button><button type="button" aria-pressed="false" data-sev="1">较重</button></div>
         </div>
-        <p class="hint" id="mk-help" data-pen="涂抹某个区域以显现图案。" data-pen-box="像用荧光笔一样涂抹该区域。" data-sticker="拖动以绘制 %s，或轻点痘痘以放置。轻点标记即可调整。" data-sel="拖动图形（或下方的控制柄）即可移动。用上方控制柄旋转，从角落调整大小。" data-erase="点按或轻扫贴纸即可将其移除。" data-pan="拖动以平移照片。捏合以缩放。"><span class="h-t">涂抹某个区域以显现图案。</span> <span class="kb">键盘：方向键移动，回车标记，+ 和 − 调整大小，[ 和 ] 旋转，退格撤销。</span></p>
+        <p class="hint hint-q" id="mk-help" data-pen="涂抹某个区域以显现图案。" data-pen-box="像用荧光笔一样涂抹该区域。" data-sticker="拖动以绘制 %s，或轻点痘痘以放置。轻点标记即可调整。" data-sel="拖动图形（或下方的控制柄）即可移动。用上方控制柄旋转，从角落调整大小。" data-erase="点按或轻扫贴纸即可将其移除。" data-pan="拖动以平移照片。捏合以缩放。"><span class="h-t">涂抹某个区域以显现图案。</span> <span class="kb">键盘：方向键移动，回车标记，+ 和 − 调整大小，[ 和 ] 旋转，退格撤销。</span></p>
         <p class="count sr" aria-live="polite" data-one="已标记 %d 颗痘痘" data-many="已标记 %d 颗痘痘"></p>
         <div class="tools" role="group" aria-label="工具">
           <button class="tool" type="button" aria-pressed="true" data-tool="pen"><svg aria-hidden="true"><use href="#i-pen"/></svg>画笔</button>
@@ -135,17 +136,6 @@
           <button class="ic-b" type="button" data-act="redo" aria-label="重做" title="重做" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
           <button class="ic-b del" type="button" data-act="clear" disabled><svg aria-hidden="true"><use href="#i-trash"/></svg>全部删除</button>
         </div>
-      </div>
-      <div class="side reveal" style="--i:1">
-        <div class="sheet counter">
-          <p class="q-t">你看到了多少颗痘痘？</p>
-          <p class="cap">估计一个最接近的数字即可，结果会用于洞察。</p>
-          <p class="seen" data-one="你在这一天的照片上标了 %d 个痘痘。" data-many="你在这一天的照片上标了 %d 个痘痘。"></p>
-          <div class="ctr" data-c="big"><span>🔴 较大或疼痛</span><div><button type="button" data-d="-1" aria-label="较少: 较大或疼痛">−</button><output>0</output><button type="button" data-d="1" aria-label="更多: 较大或疼痛">+</button></div></div>
-          <div class="ctr" data-c="small"><span>🟠 较小／轻微</span><div><button type="button" data-d="-1" aria-label="较少: 较小／轻微">−</button><output>0</output><button type="button" data-d="1" aria-label="更多: 较小／轻微">+</button></div></div>
-          <p class="acc" data-tpl="根据标记填入：%m 颗轻微，%s 颗较严重。"></p>
-        </div>
-        <p class="note mk-note">“较重”标记计入“较大或疼痛”，“轻微”计入“较小／轻微”。星形和绿色方框免费；花朵、幸运星、鱼和爱心属于 Plus。</p>
       </div>
     </div>
   </div>
@@ -167,7 +157,7 @@
         <div class="bar"><button class="pl ci-cancel" type="button">取消</button><b>每日记录</b><button class="pl save" type="button">保存</button></div>
         <div class="ci-in" tabindex="0" role="region" aria-label="每日记录（可在框内滚动）">
           <div class="counter ci-cnt">
-            <div class="ci-ph"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><canvas width="720" height="952" aria-hidden="true"></canvas></div>
+            <div class="ci-ph"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><canvas width="720" height="952" aria-hidden="true"></canvas></div>
             <div class="ci-cq">
               <p class="q-t">你看到了多少颗痘痘？</p>
               <p class="cap">估计一个最接近的数字即可，结果会用于洞察。</p>
@@ -231,7 +221,7 @@
               <p class="dn">较大或疼痛：每天 0.4 颗 ↓ 比上周少 1.0</p>
               <p class="up">较小／轻微：每天 1.6 颗 ↑ 比上周多 0.1</p>
               <p>★ 最好的一天：星期六，1 颗痘痘</p>
-              <div class="thumbs"><figure><img src="photos/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>11月22日</figcaption></figure><figure><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>11月29日</figcaption></figure></div>
+              <div class="thumbs"><figure><img src="photos/s/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>11月22日</figcaption></figure><figure><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><figcaption>11月29日</figcaption></figure></div>
               <span class="app-btn">放大对比</span>
             </div>
           </div><div class="tabs" aria-hidden="true"><span class="on"><svg><use href="#i-journal"/></svg>日记</span><span><svg><use href="#i-cal"/></svg>日历</span><span><svg><use href="#i-gear"/></svg>设置</span></div></div>
@@ -250,7 +240,7 @@
               <div class="cal-g" role="group" aria-label="2026年11月"><button type="button" class="l3" data-n="6" data-e="😣 🥱 🍬" aria-pressed="false" style="--i:1">1</button><button type="button" class="l3" data-n="6" data-e="🙂 😴 🥗" aria-pressed="false" style="--i:2">2</button><button type="button" class="l0" data-n="0" data-e="" style="--i:3">3</button><button type="button" class="l3" data-n="5" data-e="😐 😵 ☕️" aria-pressed="false" style="--i:4">4</button><button type="button" class="l3" data-n="6" data-e="😌 🥱 🍫" aria-pressed="false" style="--i:5">5</button><button type="button" class="l2" data-n="4" data-e="😣 😴 🥛" aria-pressed="false" style="--i:6">6</button><button type="button" class="l3" data-n="5" data-e="🙂 🛌 🍬" aria-pressed="false" style="--i:7">7</button><button type="button" class="l3" data-n="6" data-e="😫 😵 🥗" aria-pressed="false" style="--i:8">8</button><button type="button" class="l2" data-n="4" data-e="😐 🥱 💧" aria-pressed="false" style="--i:9">9</button><button type="button" class="l2" data-n="4" data-e="😌 😴 ☕️" aria-pressed="false" style="--i:10">10</button><button type="button" class="l3" data-n="5" data-e="😣 🛌 🍫" aria-pressed="false" style="--i:11">11</button><button type="button" class="l2" data-n="3" data-e="🙂 😵 🥛" aria-pressed="false" style="--i:12">12</button><button type="button" class="l2" data-n="4" data-e="😫 🥱 🍬" aria-pressed="false" style="--i:13">13</button><button type="button" class="l3" data-n="5" data-e="😐 😴 🥗" aria-pressed="false" style="--i:14">14</button><button type="button" class="l1" data-n="2" data-e="😌 🛌 💧" aria-pressed="false" style="--i:15">15</button><button type="button" class="l2" data-n="3" data-e="😣 😵 ☕️" aria-pressed="false" style="--i:16">16</button><button type="button" class="l2" data-n="4" data-e="🙂 🥱 🍫" aria-pressed="false" style="--i:17">17</button><button type="button" class="l1" data-n="2" data-e="😫 😴 🥛" aria-pressed="false" style="--i:18">18</button><button type="button" class="l2" data-n="3" data-e="😐 🛌 🍬" aria-pressed="false" style="--i:19">19</button><button type="button" class="l2" data-n="4" data-e="😌 😵 🥗" aria-pressed="false" style="--i:20">20</button><button type="button" class="l1" data-n="2" data-e="😣 🥱 💧" aria-pressed="false" style="--i:21">21</button><button type="button" class="l1" data-n="2" data-e="🙂 😴 ☕️" aria-pressed="false" style="--i:22">22</button><button type="button" class="l2" data-n="3" data-e="😫 🛌 🍫" aria-pressed="false" style="--i:23">23</button><button type="button" class="l1" data-n="1" data-e="😐 😵 🥛" aria-pressed="false" style="--i:24">24</button><button type="button" class="l1" data-n="2" data-e="😌 🥱 🍬" aria-pressed="false" style="--i:25">25</button><button type="button" class="l2" data-n="3" data-e="😣 😴 🥗" aria-pressed="false" style="--i:26">26</button><button type="button" class="l1" data-n="1" data-e="🙂 🛌 💧" aria-pressed="false" style="--i:27">27</button><button type="button" class="l1" data-n="1" data-e="😫 😵 ☕️" aria-pressed="false" style="--i:28">28</button><button type="button" class="l2" data-n="3" data-e="😐 🥱 🍫" aria-pressed="true" style="--i:29">29</button><button type="button" class="fut" disabled>30</button></div>
             </div>
             <div class="app-card cal-day" aria-live="polite" data-date="11月%d日" data-one="%d 颗痘痘" data-many="%d 颗痘痘" data-none="没有记录">
-              <img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async">
+              <img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async">
               <p><b>11月29日</b><span class="cd-n">3 颗痘痘</span><span class="cd-e">😐 🥱 🍫</span></p>
             </div>
             <div class="app-card mo"><p class="pn-h">11月至今</p><p class="mo-r"><span><b>28</b>天已记录</span><span><b>↓ 50%</b>比 11月1日少</span></p></div>
@@ -300,7 +290,7 @@
             <p class="row"><b>参考</b><span>2026年5月24日</span></p>
             <p class="row"><b>待对齐</b><span>2026年11月19日</span></p>
             <div class="seg app-seg" role="group" aria-label="对比视图"><button type="button" aria-pressed="true" data-cmp="overlay">叠加</button><button type="button" aria-pressed="false" data-cmp="side">并排</button></div>
-            <div class="cmp-v" aria-hidden="true"><img src="photos/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
+            <div class="cmp-v" aria-hidden="true"><img src="photos/s/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
           </div><div class="tabs" aria-hidden="true"><span><svg><use href="#i-journal"/></svg>日记</span><span class="on"><svg><use href="#i-cal"/></svg>日历</span><span><svg><use href="#i-gear"/></svg>设置</span></div></div>
         </article>
       </div>
@@ -329,7 +319,7 @@
           <div class="side reveal tl" style="--i:1">
             <div class="sheet">
               <p class="q-t">🎞️ 延时视频</p>
-              <div class="tl-v" aria-hidden="true"><img class="on" src="photos/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-02.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-03.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-04.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-05.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-06.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-07.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-08.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-09.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-11.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-12.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-13.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-14.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-15.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
+              <div class="tl-v" aria-hidden="true"><img class="on" src="photos/s/face-01.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-02.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-03.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-04.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-05.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-06.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-07.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-08.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-09.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-10.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-11.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-12.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-13.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-14.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-15.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"><img src="photos/s/face-16.jpg" width="360" height="476" alt="" loading="lazy" decoding="async"></div>
               <p class="tl-d" aria-hidden="true">11月14日</p><div class="tl-s" role="group" aria-label="延时视频日期"><button type="button" aria-pressed="true" aria-label="11月14日">14</button><button type="button" aria-pressed="false" aria-label="11月15日">15</button><button type="button" aria-pressed="false" aria-label="11月16日">16</button><button type="button" aria-pressed="false" aria-label="11月17日">17</button><button type="button" aria-pressed="false" aria-label="11月18日">18</button><button type="button" aria-pressed="false" aria-label="11月19日">19</button><button type="button" aria-pressed="false" aria-label="11月20日">20</button><button type="button" aria-pressed="false" aria-label="11月21日">21</button><button type="button" aria-pressed="false" aria-label="11月22日">22</button><button type="button" aria-pressed="false" aria-label="11月23日">23</button><button type="button" aria-pressed="false" aria-label="11月24日">24</button><button type="button" aria-pressed="false" aria-label="11月25日">25</button><button type="button" aria-pressed="false" aria-label="11月26日">26</button><button type="button" aria-pressed="false" aria-label="11月27日">27</button><button type="button" aria-pressed="false" aria-label="11月28日">28</button><button type="button" aria-pressed="false" aria-label="11月29日">29</button></div>
               <button class="pill tl-play" type="button">▶ 播放</button>
             </div>
@@ -381,7 +371,7 @@
       </article>
       <article class="chap" style="--n:2">
         <div class="chap-t"><p class="no">03 · 就诊报告 <i class="plus">Plus</i></p><h3>带一份清楚的报告去就诊。</h3><p>一份 PDF，包含痘痘数量、治疗、习惯和关键照片，在你的 iPhone 上生成。可以分享、打印或隔空投送。</p></div>
-        <div class="paper pdf" tabindex="0" role="region" aria-label="就诊报告，共 7 页（可在框内滚动）"><img src="photos/report-1.webp" width="1000" height="1294" alt="就诊报告第 1 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-2.webp" width="1000" height="1294" alt="就诊报告第 2 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-3.webp" width="1000" height="1294" alt="就诊报告第 3 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-4.webp" width="1000" height="1294" alt="就诊报告第 4 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-5.webp" width="1000" height="1294" alt="就诊报告第 5 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-6.webp" width="1000" height="1294" alt="就诊报告第 6 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-7.webp" width="1000" height="1294" alt="就诊报告第 7 页，共 7 页" loading="lazy" decoding="async"></div>
+        <div class="paper pdf" tabindex="0" role="region" aria-label="就诊报告，共 7 页（可在框内滚动）"><img src="photos/report-1.webp" srcset="photos/s/report-1.webp 600w, photos/report-1.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="就诊报告第 1 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-2.webp" srcset="photos/s/report-2.webp 600w, photos/report-2.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="就诊报告第 2 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-3.webp" srcset="photos/s/report-3.webp 600w, photos/report-3.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="就诊报告第 3 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-4.webp" srcset="photos/s/report-4.webp 600w, photos/report-4.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="就诊报告第 4 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-5.webp" srcset="photos/s/report-5.webp 600w, photos/report-5.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="就诊报告第 5 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-6.webp" srcset="photos/s/report-6.webp 600w, photos/report-6.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="就诊报告第 6 页，共 7 页" loading="lazy" decoding="async"><img src="photos/report-7.webp" srcset="photos/s/report-7.webp 600w, photos/report-7.webp 1000w" sizes="(max-width: 599px) 200px, 500px" width="1000" height="1294" alt="就诊报告第 7 页，共 7 页" loading="lazy" decoding="async"></div>
       </article>
     </div>
   </div>
@@ -439,7 +429,7 @@
 </section>
 
 </main>
-<script src="site.js?v=14"></script>
-<script src="tldr.js?v=8" defer></script>
+<script src="site.js?v=16"></script>
+<script src="tldr.js?v=9" defer></script>
 </body>
 </html>
