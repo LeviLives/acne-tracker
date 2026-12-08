@@ -144,7 +144,7 @@
     row.className = 'page-title';
     const icon = document.createElement('img');
     icon.className = 'title-app-icon';
-    icon.src = 'specklog-app-icon.png?v=2';
+    icon.src = 'specklog-app-icon.png?v=3';
     icon.width = 192;
     icon.height = 192;
     title.before(row);
